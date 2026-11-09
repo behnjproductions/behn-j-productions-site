@@ -48,7 +48,7 @@ export function App() {
       </a>
       <section id="services" className="lux-services" aria-labelledby="lux-services-title">
         <p className="lux-eyebrow">Nos services</p>
-        <div className="lux-services-intro"><h2 id="lux-services-title">Des histoires qui méritent<br/>d’être vues.</h2><p>De la photographie au film, en passant par la création numérique, nous donnons vie à vos idées avec sensibilité, authenticité et une attention au détail sans compromis.</p></div>
+        <div className="lux-services-intro"><h2 id="lux-services-title">Des histoires qui méritent<br/>d’être vues.</h2><p>À Sept-Îles et sur l’ensemble de la Côte-Nord, de la photographie au film, en passant par la création numérique, nous donnons vie à vos idées avec sensibilité, authenticité et une attention au détail sans compromis.</p></div>
         <div className="lux-service-grid">{services.map((service, i) => <article className="lux-service" key={service.title}>
           <a className="lux-service-image" href={service.href}><img src={service.image} alt={service.alt} loading="lazy" decoding="async"/></a>
           <span className="lux-service-number">0{i+1}</span><h3><a href={service.href}>{service.title}</a></h3><p>{service.description}</p>

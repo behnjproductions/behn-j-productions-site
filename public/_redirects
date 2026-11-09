@@ -7,5 +7,15 @@
 # aperçu de lien : le partage par messagerie ne montre plus la photo du site.
 /galerie/*  /galerie.html  200
 /admin      /galerie.html  200
+/admin/     /galerie.html  200
+/galerie    /galerie.html  200
 
-/*  /index.html  200
+/services /services.html 200
+/systemes-ia /systemes-ia.html 200
+/realisations /realisations.html 200
+/boutique /boutique.html 200
+/contact /contact.html 200
+/a-propos /a-propos.html 200
+
+# Une adresse inconnue conserve un vrai statut HTTP 404.
+/* /404.html 404

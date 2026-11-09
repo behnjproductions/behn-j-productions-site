@@ -7,7 +7,7 @@ import { api, photoUrl, useSession } from './api.js';
 // avec ?galerie=<slug>), on retrouve la session déjà ouverte dans ce même
 // navigateur pour lui proposer directement ses propres photos, au lieu de lui
 // demander de taper un numéro ou de retéléverser un fichier.
-const GALLERY_SLUG = new URLSearchParams(window.location.search).get('galerie') || '';
+const GALLERY_SLUG = new URLSearchParams(typeof window === 'undefined' ? '' : window.location.search).get('galerie') || '';
 
 const A = '/assets/boutique/';
 

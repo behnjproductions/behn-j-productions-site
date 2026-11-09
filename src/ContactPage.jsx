@@ -5,7 +5,7 @@ import { CONTACT_TYPES, ContactForm, PrivacyModal } from './ContactForm.jsx';
 
 export function ContactPage() {
   const [privacyOpen, setPrivacyOpen] = useState(false);
-  const requestedType = new URLSearchParams(window.location.search).get('type');
+  const requestedType = new URLSearchParams(typeof window === 'undefined' ? '' : window.location.search).get('type');
   const prefillType = CONTACT_TYPES.includes(requestedType) ? requestedType : '';
 
   useEffect(() => {
@@ -52,8 +52,9 @@ export function ContactPage() {
             <ul>
               <li><Phone size={20} weight="bold" /><div><strong>Téléphone</strong><a href={BRAND.phoneHref}>{BRAND.phone}</a></div></li>
               <li><EnvelopeSimple size={20} weight="bold" /><div><strong>Nous écrire</strong><a href="#formulaire">{BRAND.email}</a></div></li>
-              <li><MapPin size={20} weight="bold" /><div><strong>Studio</strong><span>416 Av. Iberville<br />Sept-Îles (Québec) G4R 2E2</span></div></li>
+              <li><MapPin size={20} weight="bold" /><div><strong>Studio — sur rendez-vous</strong><span>416 Av. Iberville<br />Sept-Îles (Québec) G4R 2E2</span></div></li>
             </ul>
+            <p><strong>Disponibilités</strong><br />Du lundi au samedi, uniquement sur rendez-vous.<br />Dimanche : fermé.</p>
             <div className="contact-details__socials">
               <p className="eyebrow">Nous suivre</p>
               <div className="socials">

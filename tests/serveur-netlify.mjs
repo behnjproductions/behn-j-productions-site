@@ -1,6 +1,6 @@
 // Petit serveur qui imite les règles de public/_redirects, pour vérifier en
 // local ce que Netlify fera en production : /api relayé vers le Worker,
-// /galerie/* et /admin servis par galerie.html, le reste par index.html.
+// pages publiques pré-rendues, pages statiques et vrai dernier recours 404.
 //
 //   node tests/serveur-netlify.mjs   (après `npm run build`)
 
@@ -22,7 +22,9 @@ const TYPES = {
 async function fichier(p) {
   try {
     const s = await stat(p);
-    return s.isFile() ? p : null;
+    if (s.isFile()) return p;
+    if (s.isDirectory() && (await stat(path.join(p, 'index.html'))).isFile()) return path.join(p, 'index.html');
+    return null;
   } catch { return null; }
 }
 
@@ -74,14 +76,16 @@ createServer(async (req, res) => {
   const direct = await fichier(path.join(RACINE, url.pathname));
   if (direct) {
     res.writeHead(200, { 'content-type': TYPES[path.extname(direct)] || 'application/octet-stream' });
-    res.end(await readFile(direct));
+    res.end(req.method === 'HEAD' ? undefined : await readFile(direct));
     return;
   }
 
-  // 3. Les règles de repli, dans l'ordre du fichier _redirects
-  const page = url.pathname.startsWith('/galerie/') || url.pathname === '/admin'
-    ? 'galerie.html'
-    : 'index.html';
-  res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-  res.end(await readFile(path.join(RACINE, page)));
+  // 3. Réécritures locales, dans le même ordre que le fichier publié.
+  const rules = (await readFile(path.join(RACINE, '_redirects'), 'utf8'))
+    .split('\n').map(line => line.trim().split(/\s+/))
+    .filter(([from, to, status]) => from?.startsWith('/') && to?.startsWith('/') && ['200', '404'].includes(status));
+  const rule = rules.find(([from]) => from.endsWith('*') ? url.pathname.startsWith(from.slice(0, -1)) : url.pathname.replace(/\/+$/, '') === from.replace(/\/+$/, ''));
+  const [, target, status] = rule || ['*', '/404.html', '404'];
+  res.writeHead(Number(status), { 'content-type': 'text/html; charset=utf-8' });
+  res.end(req.method === 'HEAD' ? undefined : await readFile(path.join(RACINE, target)));
 }).listen(PORT, '127.0.0.1', () => console.log(`Serveur d'essai sur http://127.0.0.1:${PORT}`));

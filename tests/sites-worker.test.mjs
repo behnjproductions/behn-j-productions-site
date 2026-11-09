@@ -18,27 +18,29 @@ test("serves existing static assets without a fallback", async () => {
   assert.deepEqual(calls, ["/assets/app.js"]);
 });
 
-test("falls back to index.html for an unknown app route", async () => {
-  const calls = [];
-  const response = await worker.fetch(
-    new Request("https://example.test/flow/step-two?source=share", {
-      headers: { accept: "text/html" },
-    }),
-    {
-      ASSETS: {
-        fetch: async (request) => {
-          const url = new URL(request.url);
-          calls.push(url.pathname + url.search);
-          return new Response(url.pathname === "/index.html" ? "app" : "missing", {
-            status: url.pathname === "/index.html" ? 200 : 404,
-          });
-        },
-      },
-    },
-  );
+test("unknown HTML routes return the 404 page, including HEAD", async () => {
+  for (const method of ['GET', 'HEAD']) {
+    const calls = [];
+    const response = await worker.fetch(new Request('https://example.test/missing?source=share', {method, headers: {accept: 'text/html'}}), {
+      ASSETS: { fetch: async request => {
+        const path = new URL(request.url).pathname;
+        calls.push(path);
+        return new Response(method === 'HEAD' ? null : path === '/404.html' ? 'Page introuvable' : 'missing', {status: path === '/404.html' ? 200 : 404});
+      } }
+    });
+    assert.equal(response.status, 404);
+    assert.equal(response.headers.get('X-Robots-Tag'), 'noindex, nofollow');
+    assert.deepEqual(calls, ['/missing', '/404.html']);
+    assert.equal(await response.text(), method === 'HEAD' ? '' : 'Page introuvable');
+  }
+});
 
-  assert.equal(response.status, 200);
-  assert.deepEqual(calls, ["/flow/step-two?source=share", "/index.html"]);
+test("public routes use prerendered HTML and private galleries keep their shell", async () => {
+  for (const [route, expected] of [['/services', '/services.html'], ['/boutique/', '/boutique.html'], ['/systemes-ia', '/systemes-ia.html'], ['/galerie/client', '/galerie.html'], ['/admin', '/galerie.html']]) {
+    const response = await worker.fetch(new Request('https://example.test' + route), {ASSETS: {fetch: async request => new Response(new URL(request.url).pathname)}});
+    assert.equal(await response.text(), expected);
+    if (expected === '/galerie.html') assert.equal(response.headers.get('X-Robots-Tag'), 'noindex, nofollow');
+  }
 });
 
 test("does not turn missing API or write requests into the app shell", async () => {

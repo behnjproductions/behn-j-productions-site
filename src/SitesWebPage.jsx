@@ -7,7 +7,7 @@ import { NoelPopup } from './NoelPopup.jsx';
 
 // Page « Sites web » — l'offre web vit seule sur cette page (décision du 2 décembre 2026).
 
-const NAV = [['Services', '/#services'], ['Réalisations', '/#realisations'], ['Sites web', '/sites-web'], ['À propos', '/a-propos']];
+const NAV = [['Accueil', '/'], ['Services', '/#services'], ['Réalisations', '/#realisations'], ['Sites web', '/sites-web'], ['À propos', '/#a-propos']];
 
 const PLANS = [
   { name: 'Vitrine', price: '900 $', lead: 'Une page, faite pour qu’on vous appelle.', items: ['Une page complète et fonctionnelle', 'Adaptée au téléphone', 'En ligne pendant 2 ans'] },
@@ -127,7 +127,7 @@ export function SitesWebPage() {
         <svg className="wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M-40,140 C260,160 420,40 720,70 C1000,98 1160,20 1480,30" fill="none" stroke="#9F1204" strokeWidth="44" strokeLinecap="round" /></svg>
         <footer className="hv2-foot">
           <nav aria-label="Pages du site">
-            <a href="/">Accueil</a><a href="/services">Services</a><a href="/realisations">Réalisations</a><a href="/systemes-ia">Systèmes IA</a><a href="/a-propos">À propos</a><a href={BRAND.schoolPortal}>Photos scolaires</a>
+            <a href="/">Accueil</a><a href="/services">Services</a><a href="/realisations">Réalisations</a><a href="/systemes-ia">Systèmes IA</a><a href="/#a-propos">À propos</a><a href={BRAND.schoolPortal}>Photos scolaires</a>
             <a href={BRAND.facebook}>Facebook</a><a href={BRAND.instagram}>Instagram</a>
             <button type="button" onClick={() => setPrivacyOpen(true)}>Confidentialité</button>
           </nav>

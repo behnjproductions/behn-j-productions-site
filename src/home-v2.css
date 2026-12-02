@@ -147,35 +147,35 @@
 @media(max-width:900px){.hv2-web{grid-template-columns:1fr}.hv2-web .tiers{grid-template-columns:1fr}}
 
 /* contact + pied de page */
-.hv2-contact{background:var(--ink);color:#fff;padding:clamp(90px,11vw,150px) var(--pad) 0;position:relative;overflow:hidden;scroll-margin-top:60px}
+.hv2-contact{background:var(--soft);color:var(--ink);padding:clamp(90px,11vw,150px) var(--pad) 0;position:relative;overflow:hidden;scroll-margin-top:60px}
 .hv2-contact h2{margin:0 0 50px;font-weight:300;font-size:clamp(46px,7.4vw,120px);line-height:.98;letter-spacing:-.035em}
-.hv2-contact h2 em{color:var(--amber)}
+.hv2-contact h2 em{color:var(--garnet)}
 .hv2-contact .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(28px,5vw,80px);position:relative;z-index:2}
-.hv2-contact .info{display:flex;flex-direction:column;gap:12px;font-size:17px;color:#D9D0C6}
-.hv2-contact .info .big{font-size:clamp(22px,2.1vw,30px);color:#fff}
+.hv2-contact .info{display:flex;flex-direction:column;gap:12px;font-size:17px;color:var(--text)}
+.hv2-contact .info .big{font-size:clamp(22px,2.1vw,30px);color:var(--ink)}
 .hv2 .hv2-contact .contact-form{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:24px 26px;padding:0;background:transparent;border:0;box-shadow:none}
-.hv2 .hv2-contact .contact-form>label{display:flex;flex-direction:column;gap:8px;font:400 13px var(--f);color:#B5A99E;letter-spacing:0;text-transform:none}
+.hv2 .hv2-contact .contact-form>label{display:flex;flex-direction:column;gap:8px;font:400 13px var(--f);color:var(--mute);letter-spacing:0;text-transform:none}
 .hv2 .hv2-contact .contact-field--wide{grid-column:1/-1}
-.hv2 .hv2-contact :is(input:not([type=checkbox]),select,textarea){width:100%;min-width:0;border:0;border-bottom:1px solid #5A504A;border-radius:0;padding:10px 0;min-height:44px;background:transparent;color:#fff;font:17px var(--f);box-shadow:none}
-.hv2 .hv2-contact :is(input,select,textarea):focus{outline:0;border-color:var(--amber)}
-.hv2 .hv2-contact select option{background:var(--ink);color:#fff}
-.hv2 .hv2-contact :is(input,textarea)::placeholder{color:#8C8178}
+.hv2 .hv2-contact :is(input:not([type=checkbox]),select,textarea){width:100%;min-width:0;border:0;border-bottom:1px solid #CFC5BA;border-radius:0;padding:10px 0;min-height:44px;background:transparent;color:var(--ink);font:17px var(--f);box-shadow:none}
+.hv2 .hv2-contact :is(input,select,textarea):focus{outline:0;border-color:var(--garnet)}
+.hv2 .hv2-contact select option{background:#fff;color:var(--ink)}
+.hv2 .hv2-contact :is(input,textarea)::placeholder{color:#A89D93}
 .hv2 .hv2-contact textarea{min-height:90px;resize:vertical}
-.hv2 .hv2-contact .privacy-consent{grid-column:1/-1;display:flex;gap:12px;margin:0;font:13px/1.45 var(--f);color:#C9BFB5}
+.hv2 .hv2-contact .privacy-consent{grid-column:1/-1;display:flex;gap:12px;margin:0;font:13px/1.45 var(--f);color:var(--text)}
 .hv2 .hv2-contact .privacy-consent input{accent-color:var(--garnet);flex:none;width:18px;height:18px;margin-top:2px}
-.hv2 .hv2-contact .privacy-consent button{border:0;background:none;padding:0;color:var(--amber);font:inherit;text-decoration:underline;cursor:pointer}
-.hv2 .hv2-contact .modal-submit{justify-self:start;width:auto;margin:0;padding:16px 30px;border:0;border-radius:40px;background:var(--amber);color:var(--ink);font:600 15px var(--f);text-transform:none;letter-spacing:0;box-shadow:none;display:inline-flex;align-items:center;gap:10px;cursor:pointer}
-.hv2 .hv2-contact .modal-submit:hover{background:#fff}
-.hv2 .hv2-contact .form-error{grid-column:1/-1;color:var(--amber)}
-.hv2 .hv2-contact .success-state{grid-column:auto;color:#fff}
-.hv2 .hv2-contact .success-state .button{border-radius:40px;background:var(--amber);color:var(--ink);border:0}
+.hv2 .hv2-contact .privacy-consent button{border:0;background:none;padding:0;color:var(--garnet);font:inherit;text-decoration:underline;cursor:pointer}
+.hv2 .hv2-contact .modal-submit{justify-self:start;width:auto;margin:0;padding:16px 30px;border:0;border-radius:40px;background:var(--garnet);color:#fff;font:600 15px var(--f);text-transform:none;letter-spacing:0;box-shadow:none;display:inline-flex;align-items:center;gap:10px;cursor:pointer}
+.hv2 .hv2-contact .modal-submit:hover{background:var(--ink)}
+.hv2 .hv2-contact .form-error{grid-column:1/-1;color:var(--garnet)}
+.hv2 .hv2-contact .success-state{grid-column:auto;color:var(--ink)}
+.hv2 .hv2-contact .success-state .button{border-radius:40px;background:var(--garnet);color:#fff;border:0}
 .hv2-contact .wave{display:block;width:100%;height:auto;margin-top:80px}
-.hv2-foot{position:relative;z-index:2;display:flex;flex-direction:column;gap:14px;padding:24px 0 30px;border-top:1px solid #2E2723;font-size:13px;color:#9C9188}
-.hv2-foot nav{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:15px;color:#E6DDD3}
-.hv2-foot nav a:hover,.hv2-foot nav button:hover{color:var(--amber)}
+.hv2-foot{position:relative;z-index:2;display:flex;flex-direction:column;gap:14px;padding:24px 0 30px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.hv2-foot nav{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:15px;color:var(--ink)}
+.hv2-foot nav a:hover,.hv2-foot nav button:hover{color:var(--garnet)}
 .hv2-foot nav button{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer}
 .hv2-foot p{margin:0}
-.hv2-foot .sig{color:#E6DDD3}
+.hv2-foot .sig{color:var(--ink)}
 @media(max-width:900px){.hv2-contact .cgrid,.hv2 .hv2-contact .contact-form{grid-template-columns:1fr}}
 
 /* page Sites web */
@@ -238,18 +238,38 @@
   .hv2-ribbon .draw{animation:none;stroke-dashoffset:0}
 }
 
-/* Carte Portraits de Noël (jusqu'au 13 décembre 2026) */
-.hv2-xmas{position:fixed;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);z-index:60;display:flex;width:min(400px,calc(100vw - 28px));background:#fff;color:var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 30px 70px -20px rgba(22,17,15,.45),0 0 0 1px rgba(22,17,15,.06);opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .7s var(--ease)}
-.hv2-xmas.open{opacity:1;transform:none}
-.hv2-xmas img{width:128px;height:auto;align-self:stretch;flex:none;object-fit:cover;object-position:center 30%}
-.hv2-xmas .txt{padding:18px 40px 18px 18px;display:flex;flex-direction:column;gap:4px}
+/* Barre Portraits de Noël — fixée en bas au centre (jusqu'au 13 décembre 2026) */
+.hv2-xmas-space{height:96px;background:var(--soft)}
+.hv2-xmas{position:fixed;left:50%;bottom:clamp(12px,1.6vw,22px);z-index:60;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 24px);padding:8px 8px 8px 8px;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);border-radius:60px;box-shadow:0 24px 60px -18px rgba(22,17,15,.5),0 0 0 1px rgba(22,17,15,.07);opacity:0;transform:translate(-50%,30px);transition:opacity .6s var(--ease),transform .7s var(--ease)}
+.hv2-xmas.open{opacity:1;transform:translate(-50%,0)}
+.hv2-xmas img{width:52px;height:52px;flex:none;border-radius:50%;object-fit:cover;object-position:center 22%}
+.hv2-xmas .txt{display:flex;flex-direction:column;gap:2px;min-width:0}
 .hv2-xmas .k{color:var(--garnet);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
-.hv2-xmas b{font-weight:500;font-size:20px;line-height:1.15}
-.hv2-xmas p{margin:2px 0 8px;color:var(--text);font-size:14px;line-height:1.45}
-.hv2 .hv2-xmas a{align-self:flex-start;background:var(--garnet);color:#fff;padding:9px 16px;border-radius:30px;font-size:14px;font-weight:500;transition:background .3s}
+.hv2-xmas p{margin:0;color:var(--text);font-size:14px;line-height:1.35}
+.hv2-xmas p b{font-weight:600;color:var(--ink)}
+.hv2 .hv2-xmas a{flex:none;background:var(--garnet);color:#fff;padding:11px 18px;border-radius:40px;font-size:14px;font-weight:500;white-space:nowrap;transition:background .3s}
 .hv2 .hv2-xmas a:hover{background:var(--ink)}
 .hv2-xmas a i{font-style:normal}
-.hv2-xmas .x{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.hv2-xmas .x{flex:none;width:30px;height:30px;margin-right:4px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .hv2-xmas .x:hover{background:var(--line)}
-@media(max-width:520px){.hv2-xmas img{width:104px}.hv2-xmas b{font-size:18px}}
+@media(max-width:640px){.hv2-xmas{gap:10px;width:calc(100vw - 20px);border-radius:22px;padding:8px}.hv2-xmas img{width:44px;height:44px}.hv2-xmas p{font-size:12.5px}.hv2 .hv2-xmas a{padding:10px 13px;font-size:13px}.hv2-xmas .x{position:absolute;top:-10px;right:-4px;width:26px;height:26px;box-shadow:0 4px 12px rgba(0,0,0,.18)}.hv2-xmas-space{height:110px}}
 @media(prefers-reduced-motion:reduce){.hv2-xmas{transition:none}}
+
+/* À propos — dans la page d'accueil */
+.hv2-about{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,5vw,90px);align-items:start;padding:clamp(80px,10vw,140px) var(--pad);scroll-margin-top:70px}
+.hv2-about .ph{position:sticky;top:110px;border-radius:20px;overflow:hidden;aspect-ratio:4/5}
+.hv2-about .ph img{width:100%;height:100%;object-fit:cover;object-position:32% center}
+.hv2-about .k{color:var(--garnet)}
+.hv2-about h2{margin:16px 0 28px;font-weight:300;font-size:clamp(40px,5vw,78px);line-height:1;letter-spacing:-.03em}
+.hv2-about h2 em{color:var(--garnet)}
+.hv2-about p{margin:0 0 18px;max-width:620px;color:var(--text);font-size:clamp(16px,1.25vw,19px);line-height:1.65}
+.hv2-about .stats{display:flex;gap:clamp(30px,4vw,60px);margin:34px 0;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hv2-about .stats span{display:flex;flex-direction:column;gap:4px;color:var(--mute);font-size:14px}
+.hv2-about .stats b{font-weight:300;font-size:clamp(38px,4vw,56px);color:var(--ink);letter-spacing:-.03em;line-height:1}
+.hv2-about .team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.hv2-about .team figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.hv2-about .team img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 20%;border-radius:14px}
+.hv2-about .team figcaption{display:flex;flex-direction:column;gap:2px}
+.hv2-about .team b{font-weight:500;font-size:16px}
+.hv2-about .team span{color:var(--mute);font-size:13px}
+@media(max-width:900px){.hv2-about{grid-template-columns:1fr}.hv2-about .ph{position:relative;top:0;max-width:520px}}

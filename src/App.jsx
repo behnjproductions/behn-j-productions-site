@@ -8,7 +8,9 @@ import { NoelPopup } from './NoelPopup.jsx';
 // Accueil — version de décembre 2026 approuvée par Behn (« nouvelle proposition »).
 // L'ancienne page d'accueil reste récupérable dans l'historique Git.
 
-const NAV = [['Services', '#services'], ['Réalisations', '#realisations'], ['Sites web', '/sites-web'], ['À propos', '/a-propos']];
+const NAV = [['Accueil', '/'], ['Services', '#services'], ['Réalisations', '#realisations'], ['Sites web', '/sites-web'], ['À propos', '#a-propos']];
+
+const TEAM = [['behn-j', 'Behn Jedy', 'Directeur de production'], ['danysa-regis-labbe', 'Danysa Régis-Labbé', 'Directrice adjointe'], ['leon-nyeningabo', 'Léon Nyeningabo', 'Assistant photographe']];
 
 const RIBBON = "Chaque détail compte  ◆  Capter l'instant  ◆  Raconter votre histoire  ◆  Faire vivre l'émotion  ◆  ";
 
@@ -187,6 +189,21 @@ export function App() {
       </section>
 
 
+      <section className="hv2-about" id="a-propos" aria-labelledby="hv2-about-title">
+        <div className="ph" data-hv2><img src="/assets/about/about-production.webp" alt="Behn Jedy avec sa caméra, en tournage" loading="lazy" decoding="async" /></div>
+        <div className="txt">
+          <div className="k" data-hv2>À propos</div>
+          <h2 id="hv2-about-title" data-hv2>Une caméra. Une passion. <em>Une histoire.</em></h2>
+          <p data-hv2>Tout a commencé en 2011, à La Vega, en République dominicaine. Mon groupe d’artistes avait des chansons et des idées, mais personne pour les mettre en images. J’ai pris la petite caméra Flip de mon père, et j’ai découvert une passion.</p>
+          <p data-hv2>En 2013, j’ai fondé Cede Films. En 2024, avec l’appui essentiel de mon épouse, l’aventure est devenue Behn J. Productions, ici, au Canada.</p>
+          <p data-hv2>Aujourd’hui, à Sept-Îles, j’accompagne familles, entreprises, écoles, artistes et organisations. Mon approche reste la même : créer un climat de confiance, capter l’émotion vraie et soigner chaque détail.</p>
+          <div className="stats" data-hv2><span><b>13+</b>années d’expérience</span><span><b>200+</b>clients accompagnés</span></div>
+          <div className="team" data-hv2>
+            {TEAM.map(([img, name, role]) => <figure key={img}><img src={`/assets/team/${img}.webp`} alt={`${name}, ${role.toLowerCase()}`} loading="lazy" decoding="async" /><figcaption><b>{name}</b><span>{role}</span></figcaption></figure>)}
+          </div>
+        </div>
+      </section>
+
       <section className="hv2-contact" id="formulaire" aria-labelledby="hv2-contact-title">
         <h2 id="hv2-contact-title" data-hv2>Parlons de <em>votre projet.</em></h2>
         <div className="cgrid">
@@ -201,7 +218,7 @@ export function App() {
         <svg className="wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M-40,140 C260,160 420,40 720,70 C1000,98 1160,20 1480,30" fill="none" stroke="#9F1204" strokeWidth="44" strokeLinecap="round" /></svg>
         <footer className="hv2-foot">
           <nav aria-label="Pages du site">
-            <a href="/services">Services</a><a href="/realisations">Réalisations</a><a href="/sites-web">Sites web</a><a href="/systemes-ia">Systèmes IA</a><a href="/a-propos">À propos</a><a href={BRAND.schoolPortal}>Photos scolaires</a>
+            <a href="/">Accueil</a><a href="/services">Services</a><a href="/realisations">Réalisations</a><a href="/sites-web">Sites web</a><a href="/systemes-ia">Systèmes IA</a><a href="#a-propos">À propos</a><a href={BRAND.schoolPortal}>Photos scolaires</a>
             <a href={BRAND.facebook}>Facebook</a><a href={BRAND.instagram}>Instagram</a>
             <button type="button" onClick={() => setPrivacyOpen(true)}>Confidentialité</button>
           </nav>

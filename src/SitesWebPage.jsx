@@ -8,7 +8,7 @@ import { SiteFooter } from './SiteFooter.jsx';
 
 // Page « Sites web » — l'offre web vit seule sur cette page (décision du 2 décembre 2026).
 
-const NAV = [['Accueil', '/'], ['Services', '/#services'], ['Réalisations', '/#realisations'], ['Sites web', '/sites-web'], ['À propos', '/a-propos']];
+const NAV = [['Accueil', '/'], ['Services', '/services'], ['Réalisations', '/realisations'], ['Sites web', '/sites-web'], ['À propos', '/a-propos']];
 
 const PLANS = [
   { name: 'Vitrine', price: '900 $', lead: 'Une page, faite pour qu’on vous appelle.', items: ['Une page complète et fonctionnelle', 'Adaptée au téléphone', 'En ligne pendant 2 ans'] },
@@ -17,12 +17,12 @@ const PLANS = [
 ];
 
 const WORK = [
-  ['danysa', 'Danysa Coaching', 'danysacoaching.com', 'https://danysacoaching.com', 'Coaching, formations et vente du livre en ligne'],
-  ['gnosys', 'Gnosys', 'gnosys.ca', 'https://gnosys.ca', 'Studio d’applications : clavier traducteur, régie de diffusion, films'],
-  ['broadcast', 'Gnosys Broadcast', 'broadcast.gnosys.ca', 'https://broadcast.gnosys.ca', 'Page de lancement d’un logiciel pour Mac, avec tarifs'],
-  ['vicky', 'Vicky Lelièvre — Services Conseils', 'vickylelievre.ca', 'https://vickylelievre.ca', 'Consultante en éducation, en français et en innu-aimun'],
-  ['ecole', 'École Photo', 'behnjphotos.ca', 'https://behnjphotos.ca', 'Les parents commandent les photos scolaires en ligne'],
-  ['studio', 'Gnosys Studio', 'studio.gnosys.ca', 'https://studio.gnosys.ca', 'Portfolio cinématique de films publicitaires'],
+  ['danysa', 'Danysa Coaching', 'danysacoaching.com', 'https://danysacoaching.com', 'Ses clientes s’inscrivent aux formations et achètent son livre directement sur le site.'],
+  ['gnosys', 'Gnosys', 'gnosys.ca', 'https://gnosys.ca', 'Quatre produits présentés sur une seule page, chacun avec son chemin vers le téléchargement.'],
+  ['broadcast', 'Gnosys Broadcast', 'broadcast.gnosys.ca', 'https://broadcast.gnosys.ca', 'Les visiteurs comparent les forfaits et téléchargent le logiciel pour Mac.'],
+  ['vicky', 'Vicky Lelièvre — Services Conseils', 'vickylelievre.ca', 'https://vickylelievre.ca', 'Ses clients découvrent ses services en français et en innu-aimun, puis la contactent.'],
+  ['ecole', 'École Photo', 'behnjphotos.ca', 'https://behnjphotos.ca', 'Les parents voient et commandent les photos de leur enfant en ligne, sans papier.'],
+  ['studio', 'Gnosys Studio', 'studio.gnosys.ca', 'https://studio.gnosys.ca', 'Les films sont montrés en grand, et les demandes de devis arrivent du site.'],
 ];
 
 const STEPS = [

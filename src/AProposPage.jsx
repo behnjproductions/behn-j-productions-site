@@ -9,7 +9,7 @@ import './home-v2.css';
 
 const TEAM = [['behn-j', 'Behn Jedy', 'Directeur de production'], ['danysa-regis-labbe', 'Danysa Régis-Labbé', 'Directrice adjointe'], ['leon-nyeningabo', 'Léon Nyeningabo', 'Assistant photographe']];
 
-const NAV = [['Accueil', '/'], ['Services', '/#services'], ['Réalisations', '/#realisations'], ['Sites web', '/sites-web'], ['À propos', '/a-propos']];
+const NAV = [['Accueil', '/'], ['Services', '/services'], ['Réalisations', '/realisations'], ['Sites web', '/sites-web'], ['À propos', '/a-propos']];
 
 export function AProposPage() {
   const [menuOpen, setMenuOpen] = useState(false);

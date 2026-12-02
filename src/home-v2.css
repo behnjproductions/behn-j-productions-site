@@ -130,7 +130,16 @@
 .hv2-rev .ph{border-radius:18px;overflow:hidden;aspect-ratio:4/5}
 .hv2-rev .ph img{width:100%;height:100%;object-fit:cover}
 .hv2-rev .stars{color:var(--amber);font-size:20px;letter-spacing:.3em}
-.hv2-rev blockquote{margin:18px 0 24px;font-weight:300;font-size:clamp(30px,3.6vw,56px);line-height:1.12;letter-spacing:-.02em}
+.hv2-rev .score{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:15px}
+.hv2-rev .score b{color:var(--ink);font-weight:600;font-size:18px}
+.hv2-rev .rq{display:grid;margin:18px 0 22px}
+.hv2-rev .rq figure{grid-area:1/1;margin:0;opacity:0;transform:translateY(12px);transition:opacity .7s var(--ease),transform .8s var(--ease);pointer-events:none}
+.hv2-rev .rq figure.on{opacity:1;transform:none;pointer-events:auto}
+.hv2-rev .rq figcaption{margin-top:20px;color:var(--mute)}
+.hv2-rev .dots{display:flex;gap:8px;margin-bottom:26px}
+.hv2-rev .dots button{width:28px;height:4px;border:0;border-radius:4px;background:var(--line);cursor:pointer;padding:0}
+.hv2-rev .dots button[aria-selected=true]{background:var(--garnet)}
+.hv2-rev blockquote{margin:0;font-weight:300;font-size:clamp(26px,3vw,46px);line-height:1.12;letter-spacing:-.02em}
 .hv2-rev .who{color:var(--mute)}
 @media(max-width:900px){.hv2-rev{grid-template-columns:1fr}.hv2-rev .ph{aspect-ratio:16/11}}
 
@@ -188,7 +197,8 @@
 /* page Sites web */
 .hv2-page{padding-top:96px}
 .hv2-top .hv2-nav a[aria-current=page]{color:var(--garnet)}
-.hv2-sw-hero{padding:clamp(70px,9vw,130px) var(--pad) clamp(50px,6vw,80px);max-width:1200px}
+.hv2-sw-hero{padding:clamp(40px,6vw,90px) var(--pad) clamp(50px,6vw,80px)}
+.hv2-sw-hero>*{max-width:1200px}
 .hv2-sw-hero .k{color:var(--garnet)}
 .hv2-sw-hero h1{margin:18px 0 24px;font-weight:300;font-size:clamp(48px,7vw,112px);line-height:.98;letter-spacing:-.035em}
 .hv2-sw-hero p{max-width:640px;font-size:clamp(17px,1.4vw,21px);line-height:1.6;color:var(--text);margin:0 0 30px}
@@ -307,3 +317,47 @@
 .hv2-about h1{margin:16px 0 28px;font-weight:300;font-size:clamp(44px,5.6vw,88px);line-height:1;letter-spacing:-.03em}
 .hv2-about h1 em{color:var(--garnet)}
 .hv2-page .hv2-about{padding-top:clamp(40px,5vw,70px)}
+
+/* Pages Services et Réalisations (nouveau design) */
+.hv2-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.hv2 .hv2-chips a,.hv2-chips button{padding:10px 18px;border-radius:30px;border:1px solid var(--line);background:#fff;color:var(--ink);font:500 14px var(--f);cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.hv2 .hv2-chips a:hover,.hv2-chips button:hover{border-color:var(--garnet);color:var(--garnet)}
+.hv2-chips button[aria-pressed=true]{background:var(--garnet);border-color:var(--garnet);color:#fff}
+.hv2-chap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,5vw,90px);align-items:center;padding:clamp(50px,7vw,100px) var(--pad);border-top:1px solid var(--line);scroll-margin-top:90px}
+.hv2-chap.flip .media{order:2}
+.hv2-chap .media{border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:var(--soft)}
+.hv2-chap .media img{width:100%;height:100%;object-fit:cover;display:block}
+.hv2-chap .media.trio{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr;gap:10px;border-radius:0;background:none}
+.hv2-chap .media.trio img{border-radius:16px}
+.hv2-chap .media.trio img:first-child{grid-row:span 2}
+.hv2-chap .n{display:block;font-weight:300;font-size:clamp(46px,5vw,76px);line-height:1;color:var(--garnet);letter-spacing:-.03em;margin-bottom:14px}
+.hv2-chap .k{color:var(--mute)}
+.hv2-chap h2{margin:10px 0 16px;font-weight:300;font-size:clamp(36px,4vw,60px);line-height:1;letter-spacing:-.03em}
+.hv2-chap p{margin:0 0 22px;color:var(--text);font-size:clamp(16px,1.25vw,18px);line-height:1.65;max-width:520px}
+.hv2-chap .prices{margin:0 0 26px;padding:0;max-width:520px;border-top:1px solid var(--line)}
+.hv2-chap .prices div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--line)}
+.hv2-chap .prices dt{color:var(--text)}
+.hv2-chap .prices dd{margin:0;font-weight:500;color:var(--ink)}
+.hv2-chap .list{list-style:none;margin:0 0 26px;padding:0;display:flex;flex-direction:column;gap:10px;color:var(--text)}
+.hv2-chap .list li{padding-left:22px;position:relative}
+.hv2-chap .list li::before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;background:var(--amber);transform:rotate(45deg)}
+.hv2 .hv2-chap .hv2-sw-btn{display:inline-block}
+@media(max-width:900px){.hv2-chap{grid-template-columns:1fr}.hv2-chap.flip .media{order:0}}
+.hv2-masonry{columns:4 260px;column-gap:14px;padding:0 var(--pad) clamp(70px,9vw,120px)}
+.hv2-masonry button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--soft);cursor:zoom-in;break-inside:avoid}
+.hv2-masonry img{display:block;width:100%;height:auto;transition:transform .9s var(--ease)}
+.hv2-masonry button:hover img{transform:scale(1.04)}
+@media(max-width:560px){.hv2-masonry{columns:2;column-gap:8px}.hv2-masonry button{margin-bottom:8px;border-radius:10px}}
+.hv2-lb{position:fixed;inset:0;z-index:80;background:rgba(250,247,243,.97);display:grid;place-items:center;padding:60px 70px}
+.hv2-lb img{max-width:100%;max-height:calc(100vh - 120px);border-radius:10px;box-shadow:0 30px 80px -30px rgba(0,0,0,.4)}
+.hv2-lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.hv2-lb .x{top:18px;right:18px}.hv2-lb .prev{left:14px;top:50%;transform:translateY(-50%)}.hv2-lb .next{right:14px;top:50%;transform:translateY(-50%)}
+@media(max-width:560px){.hv2-lb{padding:70px 10px}.hv2-lb .prev,.hv2-lb .next{top:auto;bottom:16px;transform:none}}
+
+/* Phrase visible sur la vidéo */
+.hv2-h1{position:absolute;z-index:3;left:var(--pad);top:clamp(130px,22vh,220px);margin:0;max-width:640px;color:#fff;font-weight:300;font-size:clamp(32px,3.8vw,58px);line-height:1.02;letter-spacing:-.03em;text-shadow:0 2px 30px rgba(0,0,0,.35);animation:hv2-rise 1.2s var(--ease) .3s both}
+.hv2-h1 em{color:var(--amber)}
+.hv2-h1 small{display:block;margin-top:16px;font-size:clamp(13px,1.1vw,16px);font-weight:500;letter-spacing:.06em;opacity:.92}
+@keyframes hv2-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.hv2-h1{top:120px;right:var(--pad)}}
+@media(prefers-reduced-motion:reduce){.hv2-h1{animation:none}}

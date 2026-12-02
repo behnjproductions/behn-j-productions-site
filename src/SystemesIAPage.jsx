@@ -1,10 +1,10 @@
-import { ArrowUpRight, Bell, CheckCircle, Cloud, EnvelopeSimple, FacebookLogo, Folder, Gear, InstagramLogo, NotePencil, PaperPlaneTilt, Stack, Tag, CalendarBlank } from '@phosphor-icons/react';
+import { ArrowUpRight, Bell, CheckCircle, Cloud, EnvelopeSimple, Folder, Gear, NotePencil, PaperPlaneTilt, Stack, Tag, CalendarBlank } from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
 import { BellRinging, CalendarCheck, ChatCircleDots, ClipboardText, Clock, Database, FilePdf, Images, Lightning, Microphone, Receipt, Robot, Star } from '@phosphor-icons/react';
-import { BRAND } from './brand.js';
 import './systemes-ia.css';
+import { SitePage } from './SiteShell.jsx';
 
-const CONTACT_IA = '/contact?type=Syst%C3%A8mes%20IA#formulaire';
+const CONTACT_IA = '/contact?type=Syst%C3%A8mes%20IA';
 
 const STEPS = [
   ['01', 'On échange', 'En 30 minutes, vous m’expliquez la tâche : ce qui la déclenche, les étapes, le temps qu’elle vous prend.'],
@@ -164,13 +164,8 @@ export function SystemesIAPage() {
   }, []);
 
   return (
+    <SitePage current="/services">
     <div className="site-shell iax" ref={rootRef}>
-      <header className="site-header about-header">
-        <a className="brand" href="/" aria-label="Retour à l’accueil"><img src="/assets/behn-j-logo-transparent.png" alt="Behn J. Productions" /></a>
-        <nav className="about-nav iax-subnav" aria-label="Navigation principale"><a href="/">Accueil</a><a href="/services">Services</a><a href="#exemples">Exemples</a><a href="#methode">Méthode</a></nav>
-        <div className="header-actions"><a className="header-phone" href={BRAND.phoneHref}>{BRAND.phone}</a><a className="header-cta" href={CONTACT_IA}>Parlons de votre projet</a></div>
-      </header>
-
       <main className="iax-main">
         <section className="iax-hero">
           <div className="iax-hero__copy">
@@ -232,13 +227,8 @@ export function SystemesIAPage() {
         </section>
       </main>
 
-      <footer className="footer">
-        <img src="/assets/behn-j-logo-transparent.png" alt="Behn J. Productions" />
-        <div><strong>Sept-Îles · Québec</strong><a href="/contact#formulaire">{BRAND.email}</a><a href={BRAND.phoneHref}>{BRAND.phone}</a></div>
-        <div className="footer-links"><a href="/">Accueil</a><a href="/services">Services</a><a href="/systemes-ia">Systèmes IA</a><a href="/realisations">Réalisations</a><a href="/a-propos">À propos</a><a href="/contact#formulaire">Contact</a></div>
-        <div className="socials" aria-label="Réseaux sociaux"><a href={BRAND.instagram} target="_blank" rel="noreferrer" aria-label="Instagram"><InstagramLogo /></a><a href={BRAND.facebook} target="_blank" rel="noreferrer" aria-label="Facebook"><FacebookLogo /></a></div>
-      </footer>
     </div>
+    </SitePage>
   );
 }
 

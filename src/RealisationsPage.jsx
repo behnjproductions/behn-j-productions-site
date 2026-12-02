@@ -1,10 +1,25 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, FacebookLogo, InstagramLogo } from '@phosphor-icons/react';
-import { BRAND } from './brand.js';
+import { CaretLeft, CaretRight, X } from '@phosphor-icons/react';
+import { SitePage } from './SiteShell.jsx';
 
-// Chaque entrée : { src, alt }. Remplacer par la sélection finale —
-// 6 à 10 images par catégorie, en haute résolution, sans filigrane.
+// Page « Réalisations » — nouveau design clair (décembre 2026). Chaque photo est un fichier à part.
 const CATEGORIES = [
+  {
+    id: 'recentes',
+    label: 'Récentes',
+    lead: 'Mes dernières images, publiées sur ma page Facebook.',
+    photos: [
+      { src: '/assets/home/fb-maternite-plage.jpg', alt: 'Séance maternité au coucher du soleil, bord de mer' },
+      { src: '/assets/home/fb-mariage-nb.jpg', alt: 'Mariés en noir et blanc en forêt' },
+      { src: '/assets/home/fb-portrait-biblio.jpg', alt: 'Portrait dans une bibliothèque' },
+      { src: '/assets/home/fb-bord-de-mer.jpg', alt: 'Portrait au bord de la mer, Côte-Nord' },
+      { src: '/assets/home/fb-portrait-turquoise.jpg', alt: 'Portrait coloré devant un mur turquoise' },
+      { src: '/assets/home/fb-scene-rouge.jpg', alt: 'Musiciens sur scène sous une lumière rouge' },
+      { src: '/assets/home/fb-automne.jpg', alt: 'Séance aux couleurs d’automne' },
+      { src: '/assets/home/fb-plage.jpg', alt: 'Séance à la plage' },
+      { src: '/assets/home/fb-scene-violet.jpg', alt: 'Spectacle sous une lumière violette' },
+    ],
+  },
   {
     id: 'mariages',
     label: 'Mariages',
@@ -63,76 +78,55 @@ const CATEGORIES = [
 ];
 
 
+const ALL = CATEGORIES.flatMap((c) => c.photos);
+
 export function RealisationsPage() {
   const [active, setActive] = useState('tout');
+  const [open, setOpen] = useState(-1);
+  const shown = active === 'tout' ? ALL : CATEGORIES.find((c) => c.id === active).photos;
+  const lead = active === 'tout' ? 'Un aperçu de ce que je crée sur la Côte-Nord.' : CATEGORIES.find((c) => c.id === active).lead;
 
   useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } });
-    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.06 });
-    document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [active]);
+    if (open < 0) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setOpen(-1);
+      if (e.key === 'ArrowRight') setOpen((i) => (i + 1) % shown.length);
+      if (e.key === 'ArrowLeft') setOpen((i) => (i - 1 + shown.length) % shown.length);
+    };
+    window.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = ''; };
+  }, [open, shown.length]);
 
-  const shown = active === 'tout' ? CATEGORIES : CATEGORIES.filter((c) => c.id === active);
+  return <SitePage current="/realisations">
+    <section className="hv2-sw-hero">
+      <div className="k" data-hv2>Réalisations — Côte-Nord</div>
+      <h1 data-hv2>Des images <em>qui restent.</em></h1>
+      <p data-hv2>{lead}</p>
+      <nav className="hv2-chips" aria-label="Filtrer par catégorie">
+        <button type="button" aria-pressed={active === 'tout'} onClick={() => setActive('tout')}>Tout</button>
+        {CATEGORIES.map((c) => <button key={c.id} type="button" aria-pressed={active === c.id} onClick={() => setActive(c.id)}>{c.label}</button>)}
+      </nav>
+    </section>
 
-  return (
-    <div className="site-shell realisations-page">
-      <header className="site-header about-header">
-        <a className="brand" href="/" aria-label="Retour à l’accueil"><img src="/assets/behn-j-logo-transparent.png" alt="Behn J. Productions" /></a>
-        <nav className="about-nav" aria-label="Navigation principale"><a href="/">Retour à l’accueil</a></nav>
-        <div className="header-actions"><a className="header-phone" href={BRAND.phoneHref}>{BRAND.phone}</a><a className="header-cta" href="/contact#formulaire">Nous contacter</a></div>
-      </header>
+    <section className="hv2-masonry" aria-label="Photos">
+      {shown.map((p, i) => <button key={p.src} type="button" onClick={() => setOpen(i)} aria-label={`Agrandir : ${p.alt}`}>
+        <img src={p.src} alt={p.alt} loading="lazy" decoding="async" />
+      </button>)}
+    </section>
 
-      <main className="about-main">
-        <div className="services-band services-band--page" data-reveal>
-          <img src="/assets/portfolio/culture-aines-innus.jpg" alt="Aînés innus en tenue traditionnelle" />
-          <div className="services-band__shade" />
-          <div className="services-band__content">
-            <p className="eyebrow">Mariages · Corporatif · Scolaire et sportif · Culture</p>
-            <h1>Réalisations</h1>
-            <p>Un aperçu de ce que nous créons sur la Côte-Nord.</p>
-          </div>
-        </div>
+    {open >= 0 && <div className="hv2-lb" role="dialog" aria-modal="true" aria-label={shown[open].alt} onClick={() => setOpen(-1)}>
+      <img src={shown[open].src} alt={shown[open].alt} onClick={(e) => e.stopPropagation()} />
+      <button type="button" className="x" aria-label="Fermer" onClick={() => setOpen(-1)}><X size={22} /></button>
+      <button type="button" className="prev" aria-label="Photo précédente" onClick={(e) => { e.stopPropagation(); setOpen((open - 1 + shown.length) % shown.length); }}><CaretLeft size={26} /></button>
+      <button type="button" className="next" aria-label="Photo suivante" onClick={(e) => { e.stopPropagation(); setOpen((open + 1) % shown.length); }}><CaretRight size={26} /></button>
+    </div>}
 
-        <nav className="gallery-filter" aria-label="Filtrer par catégorie">
-          <button type="button" className={active === 'tout' ? 'is-active' : ''} onClick={() => setActive('tout')} aria-pressed={active === 'tout'}>Tout</button>
-          {CATEGORIES.map((c) => (
-            <button key={c.id} type="button" className={active === c.id ? 'is-active' : ''} onClick={() => setActive(c.id)} aria-pressed={active === c.id}>{c.label}</button>
-          ))}
-        </nav>
-
-        {shown.map((c) => (
-          <section className="gallery-block" id={c.id} key={c.id} aria-labelledby={`cat-${c.id}`}>
-            <div className="gallery-block__head" data-reveal>
-              <h2 id={`cat-${c.id}`}>{c.label}</h2>
-              <p>{c.lead}</p>
-            </div>
-            <div className="gallery-grid">
-              {c.photos.map((p) => (
-                <figure key={p.src} className={[p.wide && 'is-wide', p.natural && 'is-natural'].filter(Boolean).join(' ') || undefined} data-reveal>
-                  <img src={p.src} alt={p.alt} style={p.pos ? { objectPosition: p.pos } : undefined} loading="lazy" decoding="async" />
-                </figure>
-              ))}
-            </div>
-          </section>
-        ))}
-
-        <section className="about-closing">
-          <p>Chaque détail compte.</p>
-          <h2>Votre histoire<br />mérite d’être racontée<span>.</span></h2>
-          <a className="button" href="/contact#formulaire">Parlons de votre projet <ArrowRight size={18} weight="bold" /></a>
-        </section>
-      </main>
-
-      <footer className="footer">
-        <img src="/assets/behn-j-logo-transparent.png" alt="Behn J. Productions" />
-        <div><strong>Sept-Îles · Québec</strong><a href="/contact#formulaire">{BRAND.email}</a><a href={BRAND.phoneHref}>{BRAND.phone}</a></div>
-        <div className="footer-links"><a href="/">Accueil</a><a href="/services">Services</a><a href="/realisations">Réalisations</a><a href="/#seances">Séances</a><a href="/a-propos">À propos</a><a href="/contact#formulaire">Contact</a></div>
-        <div className="socials" aria-label="Réseaux sociaux"><a href={BRAND.instagram} target="_blank" rel="noreferrer" aria-label="Instagram"><InstagramLogo /></a><a href={BRAND.facebook} target="_blank" rel="noreferrer" aria-label="Facebook"><FacebookLogo /></a></div>
-      </footer>
-    </div>
-  );
+    <section className="hv2-about-cta">
+      <h2 data-hv2>Votre histoire mérite <em>d’être racontée.</em></h2>
+      <a className="hv2-sw-btn" href="/contact" data-hv2>Me joindre</a>
+    </section>
+  </SitePage>;
 }
 
 export default RealisationsPage;

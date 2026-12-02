@@ -5,6 +5,7 @@ import { BRAND } from './brand.js';
 import './home-v2.css';
 import { NoelPopup } from './NoelPopup.jsx';
 import { SiteFooter } from './SiteFooter.jsx';
+import { Reviews } from './Reviews.jsx';
 
 // Accueil — version de décembre 2026 approuvée par Behn (« nouvelle proposition »).
 // L'ancienne page d'accueil reste récupérable dans l'historique Git.
@@ -117,7 +118,7 @@ export function App() {
         <div className="hv2-media">
           <video ref={videoRef} muted loop playsInline preload="auto" poster="/assets/home/reel-poster.jpg" aria-label="Extraits vidéo d’un mariage filmé par Behn J. Productions" />
         </div>
-        <h1 className="hv2-sr">Behn J. Productions — photographe et vidéaste à Sept-Îles, Côte-Nord</h1>
+        <h1 className="hv2-h1"><span className="hv2-sr">Behn J. Productions — </span>Photographe et vidéaste <em>à Sept-Îles.</em><small>Mariages · Portraits · Événements · Côte-Nord</small></h1>
         <div className="hv2-cap"><b>Mariage Sebel</b><span>Côte-Nord, en vidéo</span></div>
         <div className="hv2-ribbon" aria-hidden="true">
           <svg viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid meet">
@@ -168,14 +169,7 @@ export function App() {
         </div>)}</div>
       </section>
 
-      <section className="hv2-rev" aria-label="Avis">
-        <div className="ph" data-hv2><img src="/assets/about/about-action.webp" alt="Behn Jedy photographie un événement" loading="lazy" decoding="async" /></div>
-        <div>
-          <div className="stars" aria-label="5 étoiles sur Google" data-hv2>★★★★★</div>
-          <blockquote data-hv2>« Il a vraiment pris le temps avec moi pour essayer plusieurs poses. »</blockquote>
-          <div className="who" data-hv2>Jesse Robitaille, avis Google</div>
-        </div>
-      </section>
+      <Reviews />
 
 
       <section className="hv2-contact" id="formulaire" aria-labelledby="hv2-contact-title">
@@ -193,7 +187,7 @@ export function App() {
         <SiteFooter onOpenPrivacy={() => setPrivacyOpen(true)} />
       </section>
     </main>
-    <NoelPopup onMore={() => chooseService('Famille')} />
+    <NoelPopup onMore={(type) => chooseService(type)} />
     <PrivacyModal open={privacyOpen} onClose={() => setPrivacyOpen(false)} />
   </div>;
 }

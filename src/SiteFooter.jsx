@@ -7,15 +7,15 @@ export function SiteFooter({ onOpenPrivacy }) {
       <a className="flogo" href="/" aria-label="Behn J. Productions — Accueil"><img src="/assets/behn-j-logo-transparent.png" alt="Behn J. Productions" loading="lazy" /></a>
       <nav aria-label="Services">
         <b>Services</b>
-        <a href="/#services">Photographie</a>
-        <a href="/#services">Vidéo et webdiffusion</a>
+        <a href="/services#photographie">Photographie</a>
+        <a href="/services#video">Vidéo et webdiffusion</a>
         <a href="/sites-web">Sites web</a>
-        <a href="/systemes-ia">Systèmes IA</a>
+        <a href="/systemes-ia">Systèmes sur mesure</a>
         <a href={BRAND.schoolPortal}>Photos scolaires</a>
       </nav>
       <nav aria-label="Behn J. Productions">
         <b>Behn J. Productions</b>
-        <a href="/#realisations">Réalisations</a>
+        <a href="/realisations">Réalisations</a>
         <a href="/a-propos">À propos</a>
         <a href="/contact">Me joindre</a>
         <a href={BRAND.facebook}>Facebook</a>

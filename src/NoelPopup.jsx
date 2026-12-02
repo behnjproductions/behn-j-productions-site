@@ -31,7 +31,7 @@ export function NoelPopup({ onMore }) {
       <span className="k">Portraits de Noël</span>
       <p><b>Galeries Montagnaises</b> · 10 au 13 décembre · Dès 10 h · Sans réservation</p>
     </div>
-    <a href="/#formulaire" onClick={(e) => { if (onMore) { e.preventDefault(); more(); } }}>Plus d’infos <i aria-hidden="true">→</i></a>
+    <a href="/contact?type=Famille" onClick={(e) => { if (onMore) { e.preventDefault(); more(); } }}>Plus d’infos <i aria-hidden="true">→</i></a>
     <button type="button" className="x" onClick={close} aria-label="Fermer"><X size={16} /></button>
   </aside></>;
 }

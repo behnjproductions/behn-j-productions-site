@@ -1,88 +1,69 @@
-import { useEffect, useState } from 'react';
-import { ArrowRight, EnvelopeSimple, FacebookLogo, InstagramLogo, MapPin, Phone } from '@phosphor-icons/react';
+import { useEffect, useRef, useState } from 'react';
+import { List, X } from '@phosphor-icons/react';
 import { BRAND } from './brand.js';
 import { CONTACT_TYPES, ContactForm, PrivacyModal } from './ContactForm.jsx';
+import { NoelPopup } from './NoelPopup.jsx';
+import { SiteFooter } from './SiteFooter.jsx';
+import './home-v2.css';
+
+// Page « Contact » — même design que l'accueil (décembre 2026), page à part entière.
+
+const NAV = [['Accueil', '/'], ['Services', '/#services'], ['Réalisations', '/#realisations'], ['Sites web', '/sites-web'], ['À propos', '/#a-propos']];
 
 export function ContactPage() {
+  const [menuOpen, setMenuOpen] = useState(false);
   const [privacyOpen, setPrivacyOpen] = useState(false);
-  const requestedType = new URLSearchParams(typeof window === 'undefined' ? '' : window.location.search).get('type');
-  const prefillType = CONTACT_TYPES.includes(requestedType) ? requestedType : '';
+  const [prefillType, setPrefillType] = useState('');
+  const rootRef = useRef(null);
 
   useEffect(() => {
-    if (window.location.hash === '#formulaire') document.getElementById('formulaire')?.scrollIntoView();
+    const requested = new URLSearchParams(window.location.search).get('type');
+    if (CONTACT_TYPES.includes(requested)) setPrefillType(requested);
+    rootRef.current.classList.add('js');
+    rootRef.current.querySelectorAll('[data-hv2]').forEach((el) => el.classList.add('in'));
+    const onKey = (event) => { if (event.key === 'Escape') setMenuOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } });
-    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
-    document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
+  return <div className="hv2 hv2-page" ref={rootRef}>
+    <a className="hv2-skip" href="#contenu">Aller au contenu</a>
+    <header className="hv2-top solid">
+      <div className="hv2-brand">
+        <a className="hv2-logo" href="/" aria-label="Behn J. Productions — Accueil">
+          <img className="light" src="/assets/home/logo-white.png" alt="" />
+          <img className="dark" src="/assets/behn-j-logo-transparent.png" alt="Behn J. Productions" />
+        </a>
+        <span className="hv2-tag" aria-hidden="true">Chaque détail compte</span>
+      </div>
+      <nav id="hv2-nav" className={menuOpen ? 'hv2-nav open' : 'hv2-nav'} aria-label="Navigation principale">
+        {NAV.map(([title, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{title}</a>)}
+        <a className="hv2-btn" href="/contact" aria-current="page" onClick={() => setMenuOpen(false)}>Me joindre</a>
+      </nav>
+      <a className="hv2-btn hv2-btn-m" href="#formulaire">Me joindre</a>
+      <button className="hv2-menu" type="button" aria-expanded={menuOpen} aria-controls="hv2-nav" aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={26} /> : <List size={26} />}</button>
+    </header>
 
-  return (
-    <div className="site-shell contact-page">
-      <header className="site-header about-header">
-        <a className="brand" href="/" aria-label="Retour à l’accueil"><img src="/assets/behn-j-logo-transparent.png" alt="Behn J. Productions" /></a>
-        <nav className="about-nav" aria-label="Navigation principale"><a href="/">Retour à l’accueil</a></nav>
-        <div className="header-actions"><a className="header-phone" href={BRAND.phoneHref}>{BRAND.phone}</a><a className="header-cta" href="#formulaire">Nous écrire</a></div>
-      </header>
-
-      <main className="about-main">
-        <div className="services-band services-band--page" data-reveal>
-          <img src="/assets/coast-footer.jpg" alt="Côte-Nord au coucher du soleil" />
-          <div className="services-band__shade" />
-          <div className="services-band__content">
-            <p className="eyebrow">Sept-Îles · Côte-Nord</p>
-            <h1>Contact</h1>
-            <p>Racontez-nous votre projet. Nous répondons à chaque demande.</p>
+    <main id="contenu">
+      <section className="hv2-contact hv2-contact-page" id="formulaire" aria-labelledby="contact-title">
+        <div className="k" data-hv2>Contact — Sept-Îles, Côte-Nord</div>
+        <h1 id="contact-title" data-hv2>Parlons de <em>votre projet.</em></h1>
+        <div className="cgrid">
+          <div className="info">
+            <a className="big" href={BRAND.phoneHref}>{BRAND.phone}</a>
+            <span className="big">{BRAND.email}</span>
+            <span>416, avenue Iberville, Sept-Îles (Québec)</span>
+            <span>Je réponds moi-même, en général dans la journée.</span>
+            <span className="soc"><a href={BRAND.facebook}>Facebook</a> · <a href={BRAND.instagram}>Instagram</a></span>
           </div>
+          <ContactForm key={prefillType} prefillType={prefillType} onOpenPrivacy={() => setPrivacyOpen(true)} resetKey="contact-page" />
         </div>
-
-        <section className="contact-layout">
-          <div className="contact-form-card" id="formulaire">
-            <p className="eyebrow">Votre histoire commence ici</p>
-            <h2>Parlons de votre projet.</h2>
-            <p className="modal-intro">Quelques lignes suffisent. Je vous répondrai avec une proposition claire et humaine.</p>
-            <ContactForm prefillType={prefillType} onOpenPrivacy={() => setPrivacyOpen(true)} />
-          </div>
-
-          <aside className="contact-details" data-reveal>
-            <p className="eyebrow">Nous joindre directement</p>
-            <ul>
-              <li><Phone size={20} weight="bold" /><div><strong>Téléphone</strong><a href={BRAND.phoneHref}>{BRAND.phone}</a></div></li>
-              <li><EnvelopeSimple size={20} weight="bold" /><div><strong>Nous écrire</strong><a href="#formulaire">{BRAND.email}</a></div></li>
-              <li><MapPin size={20} weight="bold" /><div><strong>Studio — sur rendez-vous</strong><span>416 Av. Iberville<br />Sept-Îles (Québec) G4R 2E2</span></div></li>
-            </ul>
-            <p><strong>Disponibilités</strong><br />Du lundi au samedi, uniquement sur rendez-vous.<br />Dimanche : fermé.</p>
-            <div className="contact-details__socials">
-              <p className="eyebrow">Nous suivre</p>
-              <div className="socials">
-                <a href={BRAND.instagram} target="_blank" rel="noreferrer" aria-label="Instagram"><InstagramLogo /></a>
-                <a href={BRAND.facebook} target="_blank" rel="noreferrer" aria-label="Facebook"><FacebookLogo /></a>
-              </div>
-            </div>
-            <p className="contact-details__note">Nous desservons Sept-Îles et l’ensemble de la Côte-Nord. Pour les mandats à l’extérieur de la région, écrivez-nous : nous trouverons une formule adaptée.</p>
-          </aside>
-        </section>
-
-        <section className="about-closing">
-          <p>Chaque détail compte.</p>
-          <h2>Votre histoire<br />mérite d’être racontée<span>.</span></h2>
-          <a className="button" href="/services">Voir nos services <ArrowRight size={18} weight="bold" /></a>
-        </section>
-      </main>
-
-      <footer className="footer">
-        <img src="/assets/behn-j-logo-transparent.png" alt="Behn J. Productions" />
-        <div><strong>Sept-Îles · Québec</strong><a href="#formulaire">{BRAND.email}</a><a href={BRAND.phoneHref}>{BRAND.phone}</a></div>
-        <div className="footer-links"><a href="/">Accueil</a><a href="/services">Services</a><a href="/realisations">Réalisations</a><a href="/#seances">Séances</a><a href="/a-propos">À propos</a><a href="/contact">Contact</a><button className="footer-privacy" onClick={() => setPrivacyOpen(true)}>Confidentialité</button></div>
-        <div className="socials" aria-label="Réseaux sociaux"><a href={BRAND.instagram} target="_blank" rel="noreferrer" aria-label="Instagram"><InstagramLogo /></a><a href={BRAND.facebook} target="_blank" rel="noreferrer" aria-label="Facebook"><FacebookLogo /></a></div>
-      </footer>
-
-      <PrivacyModal open={privacyOpen} onClose={() => setPrivacyOpen(false)} />
-    </div>
-  );
+        <svg className="wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M-40,140 C260,160 420,40 720,70 C1000,98 1160,20 1480,30" fill="none" stroke="#9F1204" strokeWidth="44" strokeLinecap="round" /></svg>
+        <SiteFooter onOpenPrivacy={() => setPrivacyOpen(true)} />
+      </section>
+    </main>
+    <NoelPopup />
+    <PrivacyModal open={privacyOpen} onClose={() => setPrivacyOpen(false)} />
+  </div>;
 }
-
 export default ContactPage;

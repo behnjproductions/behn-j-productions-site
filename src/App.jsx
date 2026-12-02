@@ -4,6 +4,7 @@ import { ContactForm, PrivacyModal } from './ContactForm.jsx';
 import { BRAND } from './brand.js';
 import './home-v2.css';
 import { NoelPopup } from './NoelPopup.jsx';
+import { SiteFooter } from './SiteFooter.jsx';
 
 // Accueil — version de décembre 2026 approuvée par Behn (« nouvelle proposition »).
 // L'ancienne page d'accueil reste récupérable dans l'historique Git.
@@ -97,14 +98,18 @@ export function App() {
   return <div className="hv2" ref={rootRef}>
     <a className="hv2-skip" href="#accueil">Aller au contenu</a>
     <header className={solid || menuOpen ? 'hv2-top solid' : 'hv2-top'}>
-      <a className="hv2-logo" href="/" aria-label="Behn J. Productions — Accueil">
-        <img className="light" src="/assets/home/logo-white.png" alt="Behn J. Productions" />
-        <img className="dark" src="/assets/behn-j-logo-transparent.png" alt="" />
-      </a>
+      <div className="hv2-brand">
+        <a className="hv2-logo" href="/" aria-label="Behn J. Productions — Accueil">
+          <img className="light" src="/assets/home/logo-white.png" alt="Behn J. Productions" />
+          <img className="dark" src="/assets/behn-j-logo-transparent.png" alt="" />
+        </a>
+        <span className="hv2-tag" aria-hidden="true">Chaque détail compte</span>
+      </div>
       <nav id="hv2-nav" className={menuOpen ? 'hv2-nav open' : 'hv2-nav'} aria-label="Navigation principale">
         {NAV.map(([title, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{title}</a>)}
-        <a className="hv2-btn" href="#formulaire" onClick={() => setMenuOpen(false)}>Me joindre</a>
+        <a className="hv2-btn" href="/contact" onClick={() => setMenuOpen(false)}>Me joindre</a>
       </nav>
+      <a className="hv2-btn hv2-btn-m" href="/contact">Me joindre</a>
       <button className="hv2-menu" type="button" aria-expanded={menuOpen} aria-controls="hv2-nav" aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={26} /> : <List size={26} />}</button>
     </header>
 
@@ -125,21 +130,6 @@ export function App() {
         <div className="hv2-band" aria-hidden="true"><div>{RIBBON.repeat(4)}</div></div>
       </section>
 
-      <section className="hv2-intro" aria-label="Présentation">
-        <h2 data-hv2>Des images <em>qui vous ressemblent.</em></h2>
-        <div>
-          <p data-hv2>Je suis Behn Jedy, photographe et vidéaste à Sept-Îles. Mariages, portraits, entreprises, écoles et communautés de toute la Côte-Nord.</p>
-          <p data-hv2>Presque personne n’est à l’aise devant un objectif. Alors je prends le temps, je reste discret, et je garde les moments vrais.</p>
-          <p className="small" data-hv2>Studio au 416, avenue Iberville, Sept-Îles.</p>
-        </div>
-      </section>
-
-      <a className="hv2-noel" href="#formulaire" onClick={() => setPrefill('Famille')} aria-label="Portraits de Noël aux Galeries Montagnaises, du 10 au 13 décembre 2026, dès 10 h. Sans réservation.">
-        <span className="k">Portraits de Noël</span>
-        <b>Galeries Montagnaises</b>
-        <span>10–13 décembre 2026 · Dès 10 h · Sans réservation</span>
-      </a>
-
       <section className="hv2-svc" id="services" aria-label="Services">
         <div className="lead">
           <div className="k" data-hv2>Services</div>
@@ -158,6 +148,21 @@ export function App() {
           </details>)}
         </div>
       </section>
+
+      <section className="hv2-intro" aria-label="Présentation">
+        <h2 data-hv2>Des images <em>qui vous ressemblent.</em></h2>
+        <div>
+          <p data-hv2>Je suis Behn Jedy, photographe et vidéaste à Sept-Îles. Mariages, portraits, entreprises, écoles et communautés de toute la Côte-Nord.</p>
+          <p data-hv2>Presque personne n’est à l’aise devant un objectif. Alors je prends le temps, je reste discret, et je garde les moments vrais.</p>
+          <p className="small" data-hv2>Studio au 416, avenue Iberville, Sept-Îles.</p>
+        </div>
+      </section>
+
+      <a className="hv2-noel" href="#formulaire" onClick={() => setPrefill('Famille')} aria-label="Portraits de Noël aux Galeries Montagnaises, du 10 au 13 décembre 2026, dès 10 h. Sans réservation.">
+        <span className="k">Portraits de Noël</span>
+        <b>Galeries Montagnaises</b>
+        <span>10–13 décembre 2026 · Dès 10 h · Sans réservation</span>
+      </a>
 
       <section className="hv2-proj" id="realisations" aria-label="Réalisations">
         <div className="head">
@@ -216,15 +221,7 @@ export function App() {
           <ContactForm key={prefill} prefillType={prefill} onOpenPrivacy={() => setPrivacyOpen(true)} resetKey="home-contact" />
         </div>
         <svg className="wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M-40,140 C260,160 420,40 720,70 C1000,98 1160,20 1480,30" fill="none" stroke="#9F1204" strokeWidth="44" strokeLinecap="round" /></svg>
-        <footer className="hv2-foot">
-          <nav aria-label="Pages du site">
-            <a href="/">Accueil</a><a href="/services">Services</a><a href="/realisations">Réalisations</a><a href="/sites-web">Sites web</a><a href="/systemes-ia">Systèmes IA</a><a href="#a-propos">À propos</a><a href={BRAND.schoolPortal}>Photos scolaires</a>
-            <a href={BRAND.facebook}>Facebook</a><a href={BRAND.instagram}>Instagram</a>
-            <button type="button" onClick={() => setPrivacyOpen(true)}>Confidentialité</button>
-          </nav>
-          <p>Behn Cedeno Jedy, faisant affaire sous Behn J. Productions · NEQ 2280834021 · 416, avenue Iberville, Sept-Îles (Québec) · {BRAND.email}</p>
-          <p className="sig">Behn J. Productions — Chaque détail compte.</p>
-        </footer>
+        <SiteFooter onOpenPrivacy={() => setPrivacyOpen(true)} />
       </section>
     </main>
     <NoelPopup onMore={() => chooseService('Famille')} />

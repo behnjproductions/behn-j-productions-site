@@ -4,6 +4,7 @@ import { ContactForm, PrivacyModal } from './ContactForm.jsx';
 import { BRAND } from './brand.js';
 import './home-v2.css';
 import { NoelPopup } from './NoelPopup.jsx';
+import { SiteFooter } from './SiteFooter.jsx';
 
 // Page « Sites web » — l'offre web vit seule sur cette page (décision du 2 décembre 2026).
 
@@ -56,14 +57,18 @@ export function SitesWebPage() {
   return <div className="hv2 hv2-page" ref={rootRef}>
     <a className="hv2-skip" href="#contenu">Aller au contenu</a>
     <header className="hv2-top solid">
-      <a className="hv2-logo" href="/" aria-label="Behn J. Productions — Accueil">
-        <img className="light" src="/assets/home/logo-white.png" alt="" />
-        <img className="dark" src="/assets/behn-j-logo-transparent.png" alt="Behn J. Productions" />
-      </a>
+      <div className="hv2-brand">
+        <a className="hv2-logo" href="/" aria-label="Behn J. Productions — Accueil">
+          <img className="light" src="/assets/home/logo-white.png" alt="" />
+          <img className="dark" src="/assets/behn-j-logo-transparent.png" alt="Behn J. Productions" />
+        </a>
+        <span className="hv2-tag" aria-hidden="true">Chaque détail compte</span>
+      </div>
       <nav id="hv2-nav" className={menuOpen ? 'hv2-nav open' : 'hv2-nav'} aria-label="Navigation principale">
         {NAV.map(([title, href]) => <a key={href} href={href} aria-current={href === '/sites-web' ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{title}</a>)}
-        <a className="hv2-btn" href="#formulaire" onClick={() => setMenuOpen(false)}>Me joindre</a>
+        <a className="hv2-btn" href="/contact" onClick={() => setMenuOpen(false)}>Me joindre</a>
       </nav>
+      <a className="hv2-btn hv2-btn-m" href="/contact">Me joindre</a>
       <button className="hv2-menu" type="button" aria-expanded={menuOpen} aria-controls="hv2-nav" aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={26} /> : <List size={26} />}</button>
     </header>
 
@@ -125,15 +130,7 @@ export function SitesWebPage() {
           <ContactForm prefillType="Sites web" onOpenPrivacy={() => setPrivacyOpen(true)} resetKey="sites-web-contact" />
         </div>
         <svg className="wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path d="M-40,140 C260,160 420,40 720,70 C1000,98 1160,20 1480,30" fill="none" stroke="#9F1204" strokeWidth="44" strokeLinecap="round" /></svg>
-        <footer className="hv2-foot">
-          <nav aria-label="Pages du site">
-            <a href="/">Accueil</a><a href="/services">Services</a><a href="/realisations">Réalisations</a><a href="/systemes-ia">Systèmes IA</a><a href="/#a-propos">À propos</a><a href={BRAND.schoolPortal}>Photos scolaires</a>
-            <a href={BRAND.facebook}>Facebook</a><a href={BRAND.instagram}>Instagram</a>
-            <button type="button" onClick={() => setPrivacyOpen(true)}>Confidentialité</button>
-          </nav>
-          <p>Behn Cedeno Jedy, faisant affaire sous Behn J. Productions · NEQ 2280834021 · 416, avenue Iberville, Sept-Îles (Québec) · {BRAND.email}</p>
-          <p className="sig">Behn J. Productions — Chaque détail compte.</p>
-        </footer>
+        <SiteFooter onOpenPrivacy={() => setPrivacyOpen(true)} />
       </section>
     </main>
     <NoelPopup />

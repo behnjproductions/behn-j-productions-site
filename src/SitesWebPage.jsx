@@ -3,6 +3,7 @@ import { List, X } from '@phosphor-icons/react';
 import { ContactForm, PrivacyModal } from './ContactForm.jsx';
 import { BRAND } from './brand.js';
 import './home-v2.css';
+import { useLuxeMotion } from './motion.js';
 import { NoelPopup } from './NoelPopup.jsx';
 import { SiteFooter } from './SiteFooter.jsx';
 
@@ -36,22 +37,12 @@ export function SitesWebPage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const rootRef = useRef(null);
+  useLuxeMotion(rootRef);
 
   useEffect(() => {
-    const root = rootRef.current;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    root.classList.add('js');
-    const items = root.querySelectorAll('[data-hv2]');
-    let observer;
-    if ('IntersectionObserver' in window && !reduce) {
-      observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
-        if (entry.isIntersecting) { entry.target.classList.add('in'); observer.unobserve(entry.target); }
-      }), { rootMargin: '0px 0px -6% 0px' });
-      items.forEach((el) => observer.observe(el));
-    } else items.forEach((el) => el.classList.add('in'));
     const onKey = (event) => { if (event.key === 'Escape') setMenuOpen(false); };
     window.addEventListener('keydown', onKey);
-    return () => { observer?.disconnect(); window.removeEventListener('keydown', onKey); };
+    return () => window.removeEventListener('keydown', onKey);
   }, []);
 
   return <div className="hv2 hv2-page" ref={rootRef}>

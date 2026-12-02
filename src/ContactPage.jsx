@@ -5,6 +5,7 @@ import { CONTACT_TYPES, ContactForm, PrivacyModal } from './ContactForm.jsx';
 import { NoelPopup } from './NoelPopup.jsx';
 import { SiteFooter } from './SiteFooter.jsx';
 import './home-v2.css';
+import { useLuxeMotion } from './motion.js';
 
 // Page « Contact » — même design que l'accueil (décembre 2026), page à part entière.
 
@@ -15,12 +16,11 @@ export function ContactPage() {
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [prefillType, setPrefillType] = useState('');
   const rootRef = useRef(null);
+  useLuxeMotion(rootRef);
 
   useEffect(() => {
     const requested = new URLSearchParams(window.location.search).get('type');
     if (CONTACT_TYPES.includes(requested)) setPrefillType(requested);
-    rootRef.current.classList.add('js');
-    rootRef.current.querySelectorAll('[data-hv2]').forEach((el) => el.classList.add('in'));
     const onKey = (event) => { if (event.key === 'Escape') setMenuOpen(false); };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);

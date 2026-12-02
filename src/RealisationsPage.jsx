@@ -110,7 +110,7 @@ export function RealisationsPage() {
     </section>
 
     <section className="hv2-masonry" aria-label="Photos">
-      {shown.map((p, i) => <button key={p.src} type="button" onClick={() => setOpen(i)} aria-label={`Agrandir : ${p.alt}`}>
+      {shown.map((p, i) => <button key={active + p.src} style={{ '--i': Math.min(i, 12) }} type="button" onClick={() => setOpen(i)} aria-label={`Agrandir : ${p.alt}`}>
         <img src={p.src} alt={p.alt} loading="lazy" decoding="async" />
       </button>)}
     </section>

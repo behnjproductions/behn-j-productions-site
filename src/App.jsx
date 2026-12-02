@@ -6,6 +6,7 @@ import './home-v2.css';
 import { NoelPopup } from './NoelPopup.jsx';
 import { SiteFooter } from './SiteFooter.jsx';
 import { Reviews } from './Reviews.jsx';
+import { useLuxeMotion } from './motion.js';
 
 // Accueil — version de décembre 2026 approuvée par Behn (« nouvelle proposition »).
 // L'ancienne page d'accueil reste récupérable dans l'historique Git.
@@ -35,7 +36,8 @@ const WORKS = [
   { img: 'fb-scene-violet', title: 'Spectacles', sub: 'La lumière du soir', pos: '40% 50%' },
 ];
 
-const CLIENTS = ['Innu Takuaikan Uashat mak Mani-utenam', 'Ville de Sept-Îles', 'UQAC', 'Rio Tinto', 'Chevrolet Sept-Îles', 'Chambre de commerce de Sept-Îles–Port-Cartier', 'Institut Tshakapesh', 'Métal 7 / Groupe M7', 'A&W Sept-Îles', 'Jeux Autochtones Inter-Bandes', 'L’Élyme des sables', 'NAPO Construction', 'Queen Elizabeth High School'];
+// Logos officiels des clients (récupérés sur leurs sites le 2 déc. 2026), mis en blanc pour la bande grenat.
+const CLIENTS = [['itum', 'Innu Takuaikan Uashat mak Mani-utenam'], ['septiles', 'Ville de Sept-Îles'], ['uqac', 'UQAC'], ['riotinto', 'Rio Tinto'], ['chevrolet', 'Sept-Îles Chevrolet Buick GMC'], ['ccsium', 'Chambre de commerce de Sept-Îles Uashat mak Mani-utenam'], ['tshakapesh', 'Institut Tshakapesh'], ['m7', 'Groupe M7'], ['aw', 'A&W'], ['jaib', 'Jeux Autochtones Inter-Bandes'], ['elyme', 'L’Élyme des sables'], ['napo', 'NAPO Construction'], [null, 'Queen Elizabeth High School']];
 
 function contactHref(type) { return `/contact?type=${encodeURIComponent(type)}#formulaire`; }
 
@@ -47,6 +49,7 @@ export function App() {
   const rootRef = useRef(null);
   const videoRef = useRef(null);
   const ribbonRef = useRef(null);
+  useLuxeMotion(rootRef);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -61,16 +64,6 @@ export function App() {
       const playing = video.play();
       if (playing && playing.catch) playing.catch(() => {});
     }
-
-    // Reveals.
-    const items = root.querySelectorAll('[data-hv2]');
-    let observer;
-    if ('IntersectionObserver' in window && !reduce) {
-      observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
-        if (entry.isIntersecting) { entry.target.classList.add('in'); observer.unobserve(entry.target); }
-      }), { rootMargin: '0px 0px -6% 0px' });
-      items.forEach((el) => observer.observe(el));
-    } else items.forEach((el) => el.classList.add('in'));
 
     // Ribbon glides, a little faster while scrolling; header turns solid after the hero.
     let raf; let offset = 0; let velocity = 0; let lastY = window.scrollY;
@@ -90,7 +83,7 @@ export function App() {
 
     const onKey = (event) => { if (event.key === 'Escape') setMenuOpen(false); };
     window.addEventListener('keydown', onKey);
-    return () => { cancelAnimationFrame(raf); observer?.disconnect(); window.removeEventListener('scroll', onScroll); window.removeEventListener('keydown', onKey); };
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', onScroll); window.removeEventListener('keydown', onKey); };
   }, []);
 
   const chooseService = (type) => { setPrefill(type); document.getElementById('formulaire')?.scrollIntoView({ behavior: 'smooth' }); };
@@ -164,8 +157,9 @@ export function App() {
       </section>
 
       <section className="hv2-clients" aria-label="Ils me font confiance">
+        <p className="hv2-clients-k">Ils me font confiance</p>
         <div className="cm">{[0, 1].map((copy) => <div key={copy} aria-hidden={copy === 1 ? 'true' : undefined}>
-          {CLIENTS.map((c) => <span key={c}>{c}<i>◆</i></span>)}
+          {CLIENTS.map(([logo, name]) => <span key={name}>{logo ? <img src={`/assets/clients/${logo}.png`} alt={copy === 0 ? name : ''} loading="lazy" decoding="async" className={`lg-${logo}`} /> : <b>{name}</b>}<i>◆</i></span>)}
         </div>)}</div>
       </section>
 

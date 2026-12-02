@@ -4,6 +4,7 @@ import { PrivacyModal } from './ContactForm.jsx';
 import { NoelPopup } from './NoelPopup.jsx';
 import { SiteFooter } from './SiteFooter.jsx';
 import './home-v2.css';
+import { useLuxeMotion } from './motion.js';
 
 // Coquille commune des pages au nouveau design (décembre 2026) : en-tête, révélations, pied de page.
 export const NAV = [['Accueil', '/'], ['Services', '/services'], ['Réalisations', '/realisations'], ['Sites web', '/sites-web'], ['À propos', '/a-propos']];
@@ -26,22 +27,7 @@ export function SiteHeader({ current, solid = true, menuOpen, setMenuOpen }) {
   </header>;
 }
 
-export function useReveal(rootRef) {
-  useEffect(() => {
-    const root = rootRef.current;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    root.classList.add('js');
-    const items = root.querySelectorAll('[data-hv2]');
-    let observer;
-    if ('IntersectionObserver' in window && !reduce) {
-      observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
-        if (entry.isIntersecting) { entry.target.classList.add('in'); observer.unobserve(entry.target); }
-      }), { rootMargin: '0px 0px -6% 0px' });
-      items.forEach((el) => observer.observe(el));
-    } else items.forEach((el) => el.classList.add('in'));
-    return () => observer?.disconnect();
-  }, [rootRef]);
-}
+export function useReveal(rootRef) { useLuxeMotion(rootRef); }
 
 // Page complète : en-tête plein, contenu, pied de page Gnosys, barre de promotion, politique.
 export function SitePage({ current, children, footerBg = 'var(--soft)' }) {

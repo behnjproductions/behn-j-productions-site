@@ -4,6 +4,7 @@ import { PrivacyModal } from './ContactForm.jsx';
 import { NoelPopup } from './NoelPopup.jsx';
 import { SiteFooter } from './SiteFooter.jsx';
 import './home-v2.css';
+import { useLuxeMotion } from './motion.js';
 
 // Page « À propos » — même design que l'accueil (décembre 2026), page à part entière.
 
@@ -15,10 +16,9 @@ export function AProposPage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const rootRef = useRef(null);
+  useLuxeMotion(rootRef);
 
   useEffect(() => {
-    rootRef.current.classList.add('js');
-    rootRef.current.querySelectorAll('[data-hv2]').forEach((el) => el.classList.add('in'));
     const onKey = (event) => { if (event.key === 'Escape') setMenuOpen(false); };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -51,7 +51,7 @@ export function AProposPage() {
           <p data-hv2>Tout a commencé en 2011, à La Vega, en République dominicaine. Mon groupe d’artistes avait des chansons et des idées, mais personne pour les mettre en images. J’ai pris la petite caméra Flip de mon père, et j’ai découvert une passion.</p>
           <p data-hv2>En 2013, j’ai fondé Cede Films. En 2024, avec l’appui essentiel de mon épouse, l’aventure est devenue Behn J. Productions, ici, au Canada.</p>
           <p data-hv2>Aujourd’hui, à Sept-Îles, j’accompagne familles, entreprises, écoles, artistes et organisations. Mon approche reste la même : créer un climat de confiance, capter l’émotion vraie et soigner chaque détail.</p>
-          <div className="stats" data-hv2><span><b>13+</b>années d’expérience</span><span><b>200+</b>clients accompagnés</span></div>
+          <div className="stats" data-hv2><span><b data-count="13" data-suffix="+">13+</b>années d’expérience</span><span><b data-count="200" data-suffix="+">200+</b>clients accompagnés</span></div>
           <div className="team" data-hv2>
             {TEAM.map(([img, name, role]) => <figure key={img}><img src={`/assets/team/${img}.webp`} alt={`${name}, ${role.toLowerCase()}`} loading="lazy" decoding="async" /><figcaption><b>{name}</b><span>{role}</span></figcaption></figure>)}
           </div>

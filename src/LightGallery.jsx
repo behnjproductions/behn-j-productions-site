@@ -1,6 +1,6 @@
 import { PHOTO_CATEGORIES, categoryPhotos } from './gallery-categories.js';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowRight, CaretLeft, CaretRight, Check, Copy, DeviceMobile, DownloadSimple, Heart, ImageSquare, NotePencil, Pause, Play, ShareFat, ShoppingCart, Star, X } from '@phosphor-icons/react';
+import { ArrowDown, ArrowRight, CaretLeft, CaretRight, Check, Copy, DeviceMobile, DownloadSimple, Heart, ImageSquare, NotePencil, Pause, Play, ShareFat, Star, X } from '@phosphor-icons/react';
 import { archiveFilename, prepareGalleryDownload, preparePhotoDownload } from './gallery-downloads.js';
 import { api } from './api.js';
 import './light-gallery.css';
@@ -327,7 +327,6 @@ export function LightGallery({ category = 'full', onCategory, gallery, photos, p
         <button className="light-pill" type="button" onClick={openSlideshow} disabled={!visible.length}><Play size={18} aria-hidden="true" /><span>Diaporama</span></button>
         {canDownload && <button className="light-pill" type="button" onClick={() => openDownload('all')} disabled={!photos.length} aria-label="Télécharger toutes les photos"><DownloadSimple size={18} aria-hidden="true" /><span>Télécharger</span></button>}
         <button className="light-icon" type="button" onClick={() => openPanel('share')} aria-label="Partager la galerie" title="Partager"><ShareFat size={20} /></button>
-        <a className="light-icon" href={`/boutique?galerie=${encodeURIComponent(gallery.slug)}#murs`} target="bjp-boutique" aria-label="Boutique d’impression" title="Boutique d’impression"><ShoppingCart size={20} /></a>
       </nav>
     </header>
 

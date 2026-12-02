@@ -13,7 +13,8 @@
 /services /services.html 200
 /systemes-ia /systemes-ia.html 200
 /realisations /realisations.html 200
-/boutique /boutique.html 200
+/sites-web /sites-web.html 200
+/boutique / 301
 /contact /contact.html 200
 /a-propos /a-propos.html 200
 

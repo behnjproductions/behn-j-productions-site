@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {resolveRoutePath} from '../src/route-path.js';
 const read = file => readFileSync(new URL('../dist/client/' + file, import.meta.url), 'utf8');
-const routes = ['/', '/services', '/systemes-ia', '/realisations', '/boutique', '/contact', '/a-propos'];
+const routes = ['/', '/services', '/systemes-ia', '/realisations', '/sites-web', '/contact', '/a-propos'];
 test('all public pages include meaningful HTML and route-specific metadata before JavaScript', () => {
   const titles = new Set();
   for (const path of routes) {

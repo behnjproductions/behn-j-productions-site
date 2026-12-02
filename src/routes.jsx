@@ -5,8 +5,8 @@ import { ContactPage } from "./ContactPage.jsx";
 import { RealisationsPage } from "./RealisationsPage.jsx";
 import { GaleriePage } from "./GaleriePage.jsx";
 import { AdminPage } from "./AdminPage.jsx";
-import { BoutiquePage } from "./BoutiquePage.jsx";
 import { SystemesIAPage } from "./SystemesIAPage.jsx";
+import { SitesWebPage } from "./SitesWebPage.jsx";
 
 export const SITE = "https://behnjproductions.ca";
 
@@ -29,17 +29,17 @@ export const ROUTES = {
     description:
       "Expliquez-nous une tâche en 30 minutes : nous construisons un système d'intelligence artificielle qui la fait à votre place. Pour entrepreneurs, coachs et PME de la Côte-Nord.",
   },
+  "/sites-web": {
+    component: SitesWebPage,
+    title: "Sites web sur mesure | Behn J. Productions — Sept-Îles",
+    description:
+      "Des sites web faits sur mesure à Sept-Îles, avec vos propres photos. Forfaits Vitrine 900 $, Essentiel 1 500 $ et Signature 1 800 $.",
+  },
   "/realisations": {
     component: RealisationsPage,
     title: "Réalisations | Mariages, corporatif, scolaire et culture — Sept-Îles",
     description:
       "Portfolio de Behn J. Productions : mariages, portraits corporatifs, photographie scolaire et vie culturelle de la Côte-Nord, à Sept-Îles.",
-  },
-  "/boutique": {
-    component: BoutiquePage,
-    title: "Boutique | Tirages encadrés et objets souvenirs — Behn J. Productions",
-    description:
-      "Cadres fabriqués au Québec, toiles grand format et objets souvenirs imprimés à partir de vos photos. Voyez chaque format à l'échelle réelle avant de commander.",
   },
   "/galerie": {
     component: GaleriePage,

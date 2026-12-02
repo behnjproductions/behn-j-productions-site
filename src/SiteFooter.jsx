@@ -16,7 +16,7 @@ export function SiteFooter({ onOpenPrivacy }) {
       <nav aria-label="Behn J. Productions">
         <b>Behn J. Productions</b>
         <a href="/#realisations">Réalisations</a>
-        <a href="/#a-propos">À propos</a>
+        <a href="/a-propos">À propos</a>
         <a href="/contact">Me joindre</a>
         <a href={BRAND.facebook}>Facebook</a>
         <a href={BRAND.instagram}>Instagram</a>
@@ -29,7 +29,7 @@ export function SiteFooter({ onOpenPrivacy }) {
       </nav>
     </div>
     <div className="legal">
-      <p>Behn J. Productions est un nom d’entreprise de Behn Cedeno Jedy · NEQ 2280834021 · 416, avenue Iberville, Sept-Îles (Québec) G4R 2E2 · {BRAND.email}</p>
+      <p>Behn J. Productions · NEQ 2280834021 · 416, avenue Iberville, Sept-Îles (Québec) G4R 2E2 · {BRAND.email}</p>
       <p>© 2026 Behn J. Productions — Chaque détail compte. Fait au Québec.</p>
     </div>
   </footer>;

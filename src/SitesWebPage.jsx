@@ -8,7 +8,7 @@ import { SiteFooter } from './SiteFooter.jsx';
 
 // Page « Sites web » — l'offre web vit seule sur cette page (décision du 2 décembre 2026).
 
-const NAV = [['Accueil', '/'], ['Services', '/#services'], ['Réalisations', '/#realisations'], ['Sites web', '/sites-web'], ['À propos', '/#a-propos']];
+const NAV = [['Accueil', '/'], ['Services', '/#services'], ['Réalisations', '/#realisations'], ['Sites web', '/sites-web'], ['À propos', '/a-propos']];
 
 const PLANS = [
   { name: 'Vitrine', price: '900 $', lead: 'Une page, faite pour qu’on vous appelle.', items: ['Une page complète et fonctionnelle', 'Adaptée au téléphone', 'En ligne pendant 2 ans'] },

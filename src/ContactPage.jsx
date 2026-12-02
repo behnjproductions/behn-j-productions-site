@@ -8,7 +8,7 @@ import './home-v2.css';
 
 // Page « Contact » — même design que l'accueil (décembre 2026), page à part entière.
 
-const NAV = [['Accueil', '/'], ['Services', '/#services'], ['Réalisations', '/#realisations'], ['Sites web', '/sites-web'], ['À propos', '/#a-propos']];
+const NAV = [['Accueil', '/'], ['Services', '/#services'], ['Réalisations', '/#realisations'], ['Sites web', '/sites-web'], ['À propos', '/a-propos']];
 
 export function ContactPage() {
   const [menuOpen, setMenuOpen] = useState(false);

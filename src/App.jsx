@@ -9,9 +9,8 @@ import { SiteFooter } from './SiteFooter.jsx';
 // Accueil — version de décembre 2026 approuvée par Behn (« nouvelle proposition »).
 // L'ancienne page d'accueil reste récupérable dans l'historique Git.
 
-const NAV = [['Accueil', '/'], ['Services', '#services'], ['Réalisations', '#realisations'], ['Sites web', '/sites-web'], ['À propos', '#a-propos']];
+const NAV = [['Accueil', '/'], ['Services', '#services'], ['Réalisations', '#realisations'], ['Sites web', '/sites-web'], ['À propos', '/a-propos']];
 
-const TEAM = [['behn-j', 'Behn Jedy', 'Directeur de production'], ['danysa-regis-labbe', 'Danysa Régis-Labbé', 'Directrice adjointe'], ['leon-nyeningabo', 'Léon Nyeningabo', 'Assistant photographe']];
 
 const RIBBON = "Chaque détail compte  ◆  Capter l'instant  ◆  Raconter votre histoire  ◆  Faire vivre l'émotion  ◆  ";
 
@@ -149,21 +148,6 @@ export function App() {
         </div>
       </section>
 
-      <section className="hv2-intro" aria-label="Présentation">
-        <h2 data-hv2>Des images <em>qui vous ressemblent.</em></h2>
-        <div>
-          <p data-hv2>Je suis Behn Jedy, photographe et vidéaste à Sept-Îles. Mariages, portraits, entreprises, écoles et communautés de toute la Côte-Nord.</p>
-          <p data-hv2>Presque personne n’est à l’aise devant un objectif. Alors je prends le temps, je reste discret, et je garde les moments vrais.</p>
-          <p className="small" data-hv2>Studio au 416, avenue Iberville, Sept-Îles.</p>
-        </div>
-      </section>
-
-      <a className="hv2-noel" href="#formulaire" onClick={() => setPrefill('Famille')} aria-label="Portraits de Noël aux Galeries Montagnaises, du 10 au 13 décembre 2026, dès 10 h. Sans réservation.">
-        <span className="k">Portraits de Noël</span>
-        <b>Galeries Montagnaises</b>
-        <span>10–13 décembre 2026 · Dès 10 h · Sans réservation</span>
-      </a>
-
       <section className="hv2-proj" id="realisations" aria-label="Réalisations">
         <div className="head">
           <h2 data-hv2>Réalisations</h2>
@@ -193,21 +177,6 @@ export function App() {
         </div>
       </section>
 
-
-      <section className="hv2-about" id="a-propos" aria-labelledby="hv2-about-title">
-        <div className="ph" data-hv2><img src="/assets/about/about-production.webp" alt="Behn Jedy avec sa caméra, en tournage" loading="lazy" decoding="async" /></div>
-        <div className="txt">
-          <div className="k" data-hv2>À propos</div>
-          <h2 id="hv2-about-title" data-hv2>Une caméra. Une passion. <em>Une histoire.</em></h2>
-          <p data-hv2>Tout a commencé en 2011, à La Vega, en République dominicaine. Mon groupe d’artistes avait des chansons et des idées, mais personne pour les mettre en images. J’ai pris la petite caméra Flip de mon père, et j’ai découvert une passion.</p>
-          <p data-hv2>En 2013, j’ai fondé Cede Films. En 2024, avec l’appui essentiel de mon épouse, l’aventure est devenue Behn J. Productions, ici, au Canada.</p>
-          <p data-hv2>Aujourd’hui, à Sept-Îles, j’accompagne familles, entreprises, écoles, artistes et organisations. Mon approche reste la même : créer un climat de confiance, capter l’émotion vraie et soigner chaque détail.</p>
-          <div className="stats" data-hv2><span><b>13+</b>années d’expérience</span><span><b>200+</b>clients accompagnés</span></div>
-          <div className="team" data-hv2>
-            {TEAM.map(([img, name, role]) => <figure key={img}><img src={`/assets/team/${img}.webp`} alt={`${name}, ${role.toLowerCase()}`} loading="lazy" decoding="async" /><figcaption><b>{name}</b><span>{role}</span></figcaption></figure>)}
-          </div>
-        </div>
-      </section>
 
       <section className="hv2-contact" id="formulaire" aria-labelledby="hv2-contact-title">
         <h2 id="hv2-contact-title" data-hv2>Parlons de <em>votre projet.</em></h2>

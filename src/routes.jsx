@@ -7,21 +7,23 @@ import { GaleriePage } from "./GaleriePage.jsx";
 import { AdminPage } from "./AdminPage.jsx";
 import { SystemesIAPage } from "./SystemesIAPage.jsx";
 import { SitesWebPage } from "./SitesWebPage.jsx";
+import { HomeV3, ServicesV3, RealisationsV3, AProposV3, SitesWebV3, ContactV3 } from "./v3/pages.jsx";
+// Décembre 2026 : nouveau design (v3). Les anciennes pages restent dans le dépôt pour revenir en arrière.
 
 export const SITE = "https://behnjproductions.ca";
 
 export const ROUTES = {
   "/": {
-    component: App,
+    component: HomeV3,
     title: "Behn J. Productions | Photographie, Vidéo & Diffusion web — Sept-Îles",
     description:
       "Photographie, vidéo et diffusion web à Sept-Îles et sur la Côte-Nord. Corporatif, mariages, événements et écoles — des images qui se vivent.",
   },
   "/services": {
-    component: ServicesPage,
+    component: ServicesV3,
     title: "Services | Photographie, vidéo, sites web et design — Sept-Îles",
     description:
-      "Photographie, vidéo, diffusion web en direct, création de sites web, design graphique et portraits scolaires à Sept-Îles et sur la Côte-Nord.",
+      "Photographie, vidéo, webdiffusion, sites web, systèmes sur mesure et photos scolaires à Sept-Îles et sur la Côte-Nord. Prix clairs, postproduction incluse.",
   },
   "/systemes-ia": {
     component: SystemesIAPage,
@@ -30,13 +32,13 @@ export const ROUTES = {
       "Expliquez-nous une tâche en 30 minutes : nous construisons un système d'intelligence artificielle qui la fait à votre place. Pour entrepreneurs, coachs et PME de la Côte-Nord.",
   },
   "/sites-web": {
-    component: SitesWebPage,
+    component: SitesWebV3,
     title: "Sites web sur mesure | Behn J. Productions — Sept-Îles",
     description:
-      "Des sites web faits sur mesure à Sept-Îles, avec vos propres photos. Forfaits Vitrine 900 $, Essentiel 1 500 $ et Signature 1 800 $.",
+      "Des sites web faits sur mesure à Sept-Îles, avec vos propres photos. À partir de 450 $ : Une page, Vitrine 900 $, Essentiel 1 500 $ et Signature 1 800 $.",
   },
   "/realisations": {
-    component: RealisationsPage,
+    component: RealisationsV3,
     title: "Réalisations | Mariages, corporatif, scolaire et culture — Sept-Îles",
     description:
       "Portfolio de Behn J. Productions : mariages, portraits corporatifs, photographie scolaire et vie culturelle de la Côte-Nord, à Sept-Îles.",
@@ -54,13 +56,13 @@ export const ROUTES = {
     noindex: true,
   },
   "/contact": {
-    component: ContactPage,
+    component: ContactV3,
     title: "Contact | Demandez une soumission — Behn J. Productions, Sept-Îles",
     description:
       "Parlons de votre projet photo, vidéo ou web. Studio au 416 Av. Iberville à Sept-Îles. Téléphone, courriel et formulaire de demande.",
   },
   "/a-propos": {
-    component: AProposPage,
+    component: AProposV3,
     title: "À propos | Behn J. Productions — Photographe à Sept-Îles",
     description:
       "De La Vega à Sept-Îles : l'histoire de Behn J. Productions et l'équipe derrière chaque projet photo, vidéo et web sur la Côte-Nord.",

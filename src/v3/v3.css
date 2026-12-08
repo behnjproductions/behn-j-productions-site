@@ -256,3 +256,4 @@ html:has(.v3){scroll-padding-top:90px}html.lenis{scroll-behavior:auto}html.lenis
 .v3.open .hv2-xmas{opacity:0;pointer-events:none}
 .v3 dialog.lb{background:rgba(20,12,8,.94)}
 .v3 .privacy-modal h3{text-transform:none;letter-spacing:0}.v3 .privacy-modal .privacy-modal__updated{text-transform:none;letter-spacing:0;font-size:13px;color:var(--mute)}
+.v3 .trail{width:100vw;height:100vh;display:block}

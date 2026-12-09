@@ -15,7 +15,7 @@ export function HomeV3() {
         <div>
           <h1 className="rv">Chaque détail compte<span className="dot">.</span></h1>
           <p className="lead rv">Photographe et vidéaste à Sept-Îles, je raconte vos événements, vos gens et vos communautés avec un regard cinématographique et humain. Photo, vidéo, webdiffusion&nbsp;: un seul interlocuteur, du premier appel à la livraison.</p>
-          <div className="ctas rv"><Btn href="#contact">Démarrer un projet</Btn><Btn href="#realisations" ghost dir="d">Voir les réalisations</Btn></div>
+          <div className="ctas rv"><Btn href="#contact" data-popup>Démarrer un projet</Btn><Btn href="#realisations" ghost dir="d">Voir les réalisations</Btn></div>
         </div>
         <div className="side rv"><span className="tag">Côte-Nord, Québec</span>
           <figure className="reel"><img src={IMG('fb_11')} alt="Chanteur innu sur scène au Festival Innu Nikamu, veste traditionnelle brodée" /><small><b>Festival Innu Nikamu</b>Couverture photo · scène et artistes</small></figure>

@@ -161,7 +161,7 @@ function Menu({ onPrivacy }) {
     <div className="mbar">
       <div><span className="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg></span><div><b>Ancré à Sept-Îles</b><small>Partout sur la Côte-Nord, en quelques minutes.</small></div></div>
       <div><span className="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></span><div><b>Livraison en 4 jours</b><small>Photos d’événement, ou dès le lendemain en express.</small></div></div>
-      <div className="go"><p>Un projet en tête&nbsp;?</p><a href="/contact"><span><b>Démarrer un projet</b><small>Planifier un appel pour en discuter</small></span><i><svg className="ic" viewBox="0 0 20 20" aria-hidden="true"><use href="#v3ar" /></svg></i></a></div>
+      <div className="go"><p>Un projet en tête&nbsp;?</p><a href="/contact" data-popup><span><b>Démarrer un projet</b><small>Planifier un appel pour en discuter</small></span><i><svg className="ic" viewBox="0 0 20 20" aria-hidden="true"><use href="#v3ar" /></svg></i></a></div>
     </div>
     <div className="mft"><div><button type="button" onClick={onPrivacy}>Politique de confidentialité (Loi 25)</button><a href="/contact?type=Autre%20demande">Accès à vos renseignements</a></div><div><a href="/contact">{BRAND.email}</a><a href={BRAND.phoneHref}>{BRAND.phone}</a></div></div>
   </div></div>;
@@ -209,6 +209,8 @@ export function V3Page({ children, home, contactTitle, contactIntro, noContact, 
   const rootRef = useRef(null);
   const [open, setOpen] = useState(false);
   const [privacy, setPrivacy] = useState(false);
+  const [formOpen, setFormOpen] = useState(false);
+  const popRef = useRef(null);
   useV3Motion(rootRef);
 
   useEffect(() => {
@@ -232,13 +234,28 @@ export function V3Page({ children, home, contactTitle, contactIntro, noContact, 
     return undefined;
   }, [open]);
 
+  useEffect(() => {
+    const d = popRef.current;
+    if (!d) return undefined;
+    if (formOpen && !d.open) { d.showModal(); window.__v3lenis?.stop(); }
+    if (!formOpen && d.open) d.close();
+    return undefined;
+  }, [formOpen]);
+
+  useEffect(() => {
+    const onPop = (e) => { const a = e.target.closest('[data-popup]'); if (!a) return; e.preventDefault(); setOpen(false); setFormOpen(true); };
+    const root = rootRef.current;
+    root.addEventListener('click', onPop, true);
+    return () => root.removeEventListener('click', onPop, true);
+  }, []);
+
   return <div className="v3" ref={rootRef}>
     <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true"><symbol id="v3ar" viewBox="0 0 20 20"><path d="M6 14 14 6M7.5 6H14v6.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></symbol></svg>
     <noscript><style>{'.v3 .rv{opacity:1!important;transform:none!important}.v3 .ph img{transform:none!important}.v3 .words span{color:inherit!important}'}</style></noscript>
     <a className="skip" href="#contenu">Aller au contenu</a>
     <header className="hd"><div className="wrap">
       <a className="lg" href={home ? '#top' : '/'} aria-label="Behn J. Productions, accueil"><img src="/assets/v3/logo.png" alt="Behn J. Productions" width="900" height="444" /></a>
-      <nav aria-label="Actions"><a className="btn p call" href={noContact ? '#formulaire' : '#contact'}><span className="lgt">Planifier un appel</span><span className="sht">Me joindre</span><Arrow /></a>
+      <nav aria-label="Actions"><a className="btn p call" href="/contact" aria-haspopup="dialog" onClick={(e) => { e.preventDefault(); setOpen(false); setFormOpen(true); }}>Contact<Arrow /></a>
         <button className="mb" type="button" aria-expanded={open} aria-controls="menu" onClick={() => setOpen((o) => !o)}><span>{open ? 'Fermer' : 'Menu'}</span><b><span /><span /></b></button></nav>
     </div></header>
     <Menu onPrivacy={() => { setOpen(false); setPrivacy(true); }} />
@@ -249,7 +266,17 @@ export function V3Page({ children, home, contactTitle, contactIntro, noContact, 
     <Footer onPrivacy={() => setPrivacy(true)} />
     <PromoBar />
     <canvas className="trail" aria-hidden="true" />
-    <PrivacyModal open={privacy} onClose={() => setPrivacy(false)} />
+    {!formOpen && <PrivacyModal open={privacy} onClose={() => setPrivacy(false)} />}
+    <dialog className="pop" ref={popRef} aria-labelledby="pop-title" data-lenis-prevent onClose={() => { setFormOpen(false); window.__v3lenis?.start(); }} onMouseDown={(e) => { if (e.target === e.currentTarget) setFormOpen(false); }}>
+      <div className="popin">
+        <button type="button" className="popx" onClick={() => setFormOpen(false)} aria-label="Fermer le formulaire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+        <h2 id="pop-title">Écrivez-moi<span className="dot">.</span></h2>
+        <p className="popi">Quelques lignes suffisent. Je vous réponds moi-même, en général dans la journée.</p>
+        <p className="popc"><a href={BRAND.phoneHref}>{BRAND.phone}</a><span>{BRAND.email}</span></p>
+        {formOpen && <V3Form type="" />}
+      </div>
+      {formOpen && <PrivacyModal open={privacy} onClose={() => setPrivacy(false)} />}
+    </dialog>
   </div>;
 }
 

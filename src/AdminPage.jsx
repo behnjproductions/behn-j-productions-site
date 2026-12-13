@@ -326,6 +326,7 @@ function Editor({ slug, onBack, onChanged }) {
   const [uploadResult, setUploadResult] = useState(null);
   const [saving, setSaving] = useState(false);
   const [proofProgress, setProofProgress] = useState('');
+  const [proofStamp, setProofStamp] = useState(() => Date.now());
   const [error, setError] = useState('');
   const [settings, setSettings] = useState(false);
   const [groupId, setGroupId] = useState(null);
@@ -457,6 +458,7 @@ function Editor({ slug, onBack, onChanged }) {
         await api(`/admin/collections/${slug}/proof/${photo.id}`, { method: 'POST', body: form });
       }
       setProofProgress(`${data.photos.length} photos protégées`);
+      setProofStamp(Date.now());
     } catch (err) { setError(err.message); }
     finally { savingRef.current = false; setSaving(false); }
   };
@@ -648,7 +650,7 @@ function Editor({ slug, onBack, onChanged }) {
           <div className="adm-photos">
             {(downloadMode ? categoryPhotos(visiblePhotos, category.id) : visiblePhotos).map((p, index) => (
               <figure key={p.id} className={c.cover === p.id ? 'is-cover' : ''}>
-                <img src={photoUrl(p.id, !downloadMode ? 'proof' : 'thumb')} alt={p.filename || `Photo ${index + 1}`} loading="lazy" />
+                <img src={`${photoUrl(p.id, !downloadMode ? 'proof' : 'thumb')}${!downloadMode ? `&v=${proofStamp}` : ''}`} alt={p.filename || `Photo ${index + 1}`} loading="lazy" />
                 <figcaption><span>{String(index + 1).padStart(2, '0')}</span><span>{c.cover === p.id ? 'Couverture' : p.filename}</span>{p.section && <span className="adm-photos__section">{p.section}</span>}</figcaption>
                 {!school && <button type="button" className={`adm-photos__pick${picked.has(p.id) ? ' is-picked' : ''}`} onClick={() => togglePicked(p.id)}
                   aria-label={`${picked.has(p.id) ? 'Décocher' : 'Cocher'} ${p.filename || 'cette photo'} pour la classer`} aria-pressed={picked.has(p.id)}><Check size={14} weight="bold" /></button>}

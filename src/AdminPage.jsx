@@ -417,7 +417,7 @@ function Editor({ slug, onBack, onChanged }) {
         const result = await api(`/admin/collections/${slug}/photos`, { method: 'POST', body: form });
         photoSaved = true;
         savedCount += 1;
-        if (data.collection.collectionType === 'school' && data.collection.mode !== 'download') {
+        if (data.collection.mode !== 'download') {
           const proof = await prepareImage(file, 1200, 0.78, true);
           const proofForm = new FormData(); proofForm.append('proof', proof.blob, 'proof.jpg');
           await api(`/admin/collections/${slug}/proof/${result.photo.id}`, { method: 'POST', body: proofForm });
@@ -587,7 +587,7 @@ function Editor({ slug, onBack, onChanged }) {
           <input ref={coverInputRef} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={(e) => { uploadCover(e.target.files?.[0]); e.target.value = ''; }} />
         </div>
 
-        {school && !downloadMode && <div className="adm-link"><div><span className="adm-link__label">Protection des photos de sélection</span><p className="adm-hint">Barre rouge et texte incorporés. Les originaux restent conservés.</p><p role="status">{proofProgress}</p></div><button className="adm-ghost" type="button" disabled={Boolean(upload) || saving} onClick={protectPhotos}>Protéger toutes les photos</button><button className="adm-ghost" type="button" disabled={Boolean(upload) || saving} onClick={verifyProofs}>Vérifier la protection</button></div>}
+        {!downloadMode && <div className="adm-link"><div><span className="adm-link__label">Filigrane des photos de sélection</span><p className="adm-hint">Barre rouge et texte incorporés. Les originaux restent conservés.</p><p role="status">{proofProgress}</p></div><button className="adm-ghost" type="button" disabled={Boolean(upload) || saving} onClick={protectPhotos}>Protéger toutes les photos</button><button className="adm-ghost" type="button" disabled={Boolean(upload) || saving} onClick={verifyProofs}>Vérifier la protection</button></div>}
         {school && <SchoolNavigator data={data} groupId={groupId} studentId={studentId} onGroup={setGroupId} onStudent={setStudentId} onCreate={createSchoolEntity} onAddFiles={addFiles} upload={upload} busy={Boolean(upload) || saving} />}
         {school && !student && data.photos.some((p) => !p.studentId) && <p className="adm-hint">Des photos anciennes sont conservées dans cette collection sans élève associé.</p>}
 
@@ -648,7 +648,7 @@ function Editor({ slug, onBack, onChanged }) {
           <div className="adm-photos">
             {(downloadMode ? categoryPhotos(visiblePhotos, category.id) : visiblePhotos).map((p, index) => (
               <figure key={p.id} className={c.cover === p.id ? 'is-cover' : ''}>
-                <img src={photoUrl(p.id, school && !downloadMode ? 'proof' : 'thumb')} alt={p.filename || `Photo ${index + 1}`} loading="lazy" />
+                <img src={photoUrl(p.id, !downloadMode ? 'proof' : 'thumb')} alt={p.filename || `Photo ${index + 1}`} loading="lazy" />
                 <figcaption><span>{String(index + 1).padStart(2, '0')}</span><span>{c.cover === p.id ? 'Couverture' : p.filename}</span>{p.section && <span className="adm-photos__section">{p.section}</span>}</figcaption>
                 {!school && <button type="button" className={`adm-photos__pick${picked.has(p.id) ? ' is-picked' : ''}`} onClick={() => togglePicked(p.id)}
                   aria-label={`${picked.has(p.id) ? 'Décocher' : 'Cocher'} ${p.filename || 'cette photo'} pour la classer`} aria-pressed={picked.has(p.id)}><Check size={14} weight="bold" /></button>}
@@ -704,7 +704,7 @@ function Settings({ collection, onSave, onDelete, disabled = false, webPhotoCoun
     <form id="collection-settings" className="adm-settings" onSubmit={submit}>
       <header className="adm-settings__heading"><p className="adm-eyebrow">Les détails de la collection</p><h2>Réglages</h2></header>
       <GalleryMode collectionType={form.collectionType} onTypeChange={set('collectionType')} value={form.mode} onChange={set('mode')} disabled={disabled} />
-      {form.mode !== (collection.mode || 'selection') && <p className="adm-hint" role="status">Enregistrez ce choix avant d’ajouter les photos. Il s’appliquera dès l’enregistrement à l’expérience du client.</p>}
+      {form.mode !== (collection.mode || 'selection') && <p className="adm-hint" role="status">Enregistrez ce choix avant d’ajouter les photos. Il s’appliquera dès l’enregistrement à l’expérience du client.{form.mode === 'selection' && ' Les nouvelles photos recevront le filigrane; pour les photos déjà en ligne, utilisez « Protéger toutes les photos ».'}</p>}
       {form.mode === 'download' && <WebCopiesNotice count={webPhotoCount} />}
       <div className="adm-settings__row">
         <label>Nom du client<input value={form.client} onChange={set('client')} required /></label>

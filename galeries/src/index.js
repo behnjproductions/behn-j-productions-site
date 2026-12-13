@@ -390,8 +390,13 @@ async function route(request, env, url, path, ip) {
     const downloadOriginal = quality !== 'social' && Boolean(photo.original_key);
     const key = download ? (downloadOriginal ? photo.original_key : photo.r2_key)
       : url.searchParams.get('s') === 'web' ? photo.r2_key : (photo.thumb_key || photo.r2_key);
-    const protectedSelection = env.PROOF_REQUIRED === 'true' && collection.collection_type === 'school' && galleryMode(collection) !== 'download' && !(await isAdmin(request, env));
-    const object = await env.BUCKET.get(protectedSelection || url.searchParams.get('s') === 'proof' ? `proofs/${photo.id}.jpg` : key);
+    // Toute galerie « Pour sélectionner » montre la version filigranée (proof).
+    // École : la preuve est obligatoire. Collection standard : si une ancienne
+    // photo n'a pas encore de preuve, on garde l'image web pour ne pas briser la galerie.
+    const protectedSelection = env.PROOF_REQUIRED === 'true' && galleryMode(collection) !== 'download' && !download && !(await isAdmin(request, env));
+    const wantsProof = protectedSelection || url.searchParams.get('s') === 'proof';
+    let object = await env.BUCKET.get(wantsProof ? `proofs/${photo.id}.jpg` : key);
+    if (!object && wantsProof && collection.collection_type !== 'school') object = await env.BUCKET.get(key);
     if (!object) return new Response('Introuvable', { status: 404 });
     const headers = new Headers();
     object.writeHttpMetadata(headers);

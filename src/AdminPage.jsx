@@ -418,7 +418,7 @@ function Editor({ slug, onBack, onChanged }) {
         photoSaved = true;
         savedCount += 1;
         if (data.collection.mode !== 'download') {
-          const proof = await prepareImage(file, 1200, 0.78, true);
+          const proof = await prepareImage(file, 1200, 0.78, data.collection.collectionType === 'school' ? true : 'logo');
           const proofForm = new FormData(); proofForm.append('proof', proof.blob, 'proof.jpg');
           await api(`/admin/collections/${slug}/proof/${result.photo.id}`, { method: 'POST', body: proofForm });
         }
@@ -452,7 +452,7 @@ function Editor({ slug, onBack, onChanged }) {
         const photo = data.photos[i]; setProofProgress(`${i + 1} / ${data.photos.length}`);
         const response = await fetch(photoUrl(photo.id, 'web'), { credentials: 'include' });
         if (!response.ok) throw new Error('Impossible de lire la photo.');
-        const proof = await prepareImage(await response.blob(), 1200, 0.78, true);
+        const proof = await prepareImage(await response.blob(), 1200, 0.78, school ? true : 'logo');
         const form = new FormData(); form.append('proof', proof.blob, 'proof.jpg');
         await api(`/admin/collections/${slug}/proof/${photo.id}`, { method: 'POST', body: form });
       }
@@ -587,7 +587,7 @@ function Editor({ slug, onBack, onChanged }) {
           <input ref={coverInputRef} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={(e) => { uploadCover(e.target.files?.[0]); e.target.value = ''; }} />
         </div>
 
-        {!downloadMode && <div className="adm-link"><div><span className="adm-link__label">Filigrane des photos de sélection</span><p className="adm-hint">Barre rouge et texte incorporés. Les originaux restent conservés.</p><p role="status">{proofProgress}</p></div><button className="adm-ghost" type="button" disabled={Boolean(upload) || saving} onClick={protectPhotos}>Protéger toutes les photos</button><button className="adm-ghost" type="button" disabled={Boolean(upload) || saving} onClick={verifyProofs}>Vérifier la protection</button></div>}
+        {!downloadMode && <div className="adm-link"><div><span className="adm-link__label">Filigrane des photos de sélection</span><p className="adm-hint">{school ? 'Barre rouge et texte incorporés.' : 'Logo Behn J. incorporé au centre.'} Les originaux restent conservés.</p><p role="status">{proofProgress}</p></div><button className="adm-ghost" type="button" disabled={Boolean(upload) || saving} onClick={protectPhotos}>Protéger toutes les photos</button><button className="adm-ghost" type="button" disabled={Boolean(upload) || saving} onClick={verifyProofs}>Vérifier la protection</button></div>}
         {school && <SchoolNavigator data={data} groupId={groupId} studentId={studentId} onGroup={setGroupId} onStudent={setStudentId} onCreate={createSchoolEntity} onAddFiles={addFiles} upload={upload} busy={Boolean(upload) || saving} />}
         {school && !student && data.photos.some((p) => !p.studentId) && <p className="adm-hint">Des photos anciennes sont conservées dans cette collection sans élève associé.</p>}
 

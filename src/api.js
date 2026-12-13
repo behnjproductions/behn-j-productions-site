@@ -68,6 +68,17 @@ export function photoUrl(photoId, size = 'thumb') {
   return `/api/photo/${photoId}?s=${size}${token}${student}`;
 }
 
+let watermarkLogo;
+function loadWatermarkLogo() {
+  if (!watermarkLogo) watermarkLogo = new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => { watermarkLogo = null; reject(new Error('Logo du filigrane introuvable.')); };
+    img.src = '/assets/v3/logo-cream.png';
+  });
+  return watermarkLogo;
+}
+
 /**
  * Réduit une photo dans le navigateur avant l'envoi : le fichier d'origine
  * reste inchangé. On prépare une version web et une vignette pour garder
@@ -86,7 +97,17 @@ export async function prepareImage(file, maxSide, quality, watermark = false) {
   context.imageSmoothingQuality = 'high';
   context.drawImage(bitmap, 0, 0, width, height);
   bitmap.close?.();
-  if (watermark) {
+  if (watermark === 'logo') {
+    const logo = await loadWatermarkLogo();
+    const logoWidth = Math.min(width * 0.62, height * 0.9);
+    const logoHeight = logoWidth * (logo.height / logo.width);
+    context.save();
+    context.globalAlpha = 0.5;
+    context.shadowColor = 'rgba(0,0,0,0.45)';
+    context.shadowBlur = Math.max(4, logoWidth * 0.02);
+    context.drawImage(logo, (width - logoWidth) / 2, (height - logoHeight) / 2, logoWidth, logoHeight);
+    context.restore();
+  } else if (watermark) {
     const barHeight = Math.max(24, height * 0.045);
     const y = height * 0.68 - barHeight / 2;
     context.fillStyle = 'rgba(159,18,4,0.65)';

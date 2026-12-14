@@ -185,7 +185,9 @@ export function GaleriePage() {
       setSent(data.mode === 'download' ? false : (employee ? employee.submitted === true : data.submitted) ? 'déjà' : false);
       const coverIndex = (data.photos || []).findIndex((photo) => photo.id === data.cover);
       const coverPhoto = data.photos?.[coverIndex];
-      const initialCategory = coverPhoto ? photoCategory(coverPhoto) : 'full';
+      // Ouvrir sur un dossier qui contient des photos : un dossier vide n'est jamais montré au client.
+      const firstFilled = ['full', 'advanced', 'social', 'bw'].find((id) => categoryPhotos(data.photos || [], id).length > 0) || 'full';
+      const initialCategory = coverPhoto ? photoCategory(coverPhoto) : firstFilled;
       setCategory(initialCategory);
       setActive(Math.max(0, categoryPhotos(data.photos || [], initialCategory).findIndex((photo) => photo.id === data.cover)));
       setState(data.mode !== 'download' && employeeGallery && !employee.name.trim() ? 'identification' : 'prête');

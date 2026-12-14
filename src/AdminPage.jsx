@@ -3,9 +3,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowRight, ArrowUpRight, CaretLeft, Check, Copy, DownloadSimple, EnvelopeSimple, Image as ImageIcon, Lock,
   MagnifyingGlass, Plus, SignOut, Star, Trash, UploadSimple, Warning, X,
+  ArrowLeft, DotsThree, Eye, GearSix, LinkSimple, FolderSimple, FolderSimplePlus, ShieldCheck, ArrowsLeftRight,
 } from '@phosphor-icons/react';
 import { api, clearSession, photoUrl, prepareImage, saveSession, useSession } from './api.js';
 import './admin-cinema.css';
+import './admin-studio.css';
 
 const SESSION_TYPES = ['Mariage', 'Corporatif', 'Famille', 'Maternité', 'Nouveau-né', 'Portrait', 'Couple', 'Événement', 'Scolaire', 'Immobilier'];
 
@@ -161,56 +163,51 @@ function Login({ onIn }) {
 /* --------------------------------------------------------------- la liste --- */
 
 function CollectionList({ collections, onOpen, onNew, onDelete, query, setQuery }) {
-  const shown = collections.filter((c) => `${c.client} ${c.title || ''}`.toLowerCase().includes(query.toLowerCase()));
+  const [filter, setFilter] = useState('all');
+  const shown = collections
+    .filter((c) => filter === 'all' || (filter === 'selection' ? c.mode !== 'download' : c.mode === 'download'))
+    .filter((c) => `${c.client} ${c.title || ''}`.toLowerCase().includes(query.toLowerCase()));
+  const waiting = collections.filter((c) => c.selectionCount > 0).length;
   return (
-    <>
-      <header className="adm-overview">
-        <div>
-          <p className="adm-eyebrow">Votre espace de création</p>
-          <h1>Les collections<span>.</span></h1>
-          <p className="adm-overview__lead">Vos images. Leur histoire.</p>
-        </div>
-        <button className="adm-primary" type="button" onClick={onNew}><Plus size={18} /> Nouvelle collection</button>
+    <div className="st-list">
+      <header className="st-list__head">
+        <div><h1>Collections</h1><p>{collections.length} collection{collections.length === 1 ? '' : 's'}{waiting > 0 ? ` · ${waiting} sélection${waiting > 1 ? 's' : ''} reçue${waiting > 1 ? 's' : ''}` : ''}</p></div>
+        <button className="st-btn st-btn--primary" type="button" onClick={onNew}><Plus size={18} weight="bold" /> Nouvelle collection</button>
       </header>
-      <div className="adm-topbar">
-        <p className="adm-collection-count">Toutes les collections <span>{String(collections.length).padStart(2, '0')}</span></p>
-        <label className="adm-search">
-          <MagnifyingGlass size={18} />
-          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Rechercher une collection" aria-label="Rechercher une collection" />
+      <div className="st-list__bar">
+        <div className="st-tabs" role="tablist">
+          {[['all', 'Toutes'], ['selection', 'Sélection'], ['download', 'Livraison']].map(([id, label]) => (
+            <button key={id} type="button" role="tab" aria-selected={filter === id} className={filter === id ? 'is-active' : ''} onClick={() => setFilter(id)}>{label}</button>
+          ))}
+        </div>
+        <label className="st-search"><MagnifyingGlass size={17} />
+          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Rechercher" aria-label="Rechercher une collection" />
         </label>
       </div>
-
       {shown.length === 0 ? (
-        <div className="adm-empty">
-          <ImageIcon size={40} />
-          <p>{collections.length === 0 ? 'Aucune collection pour l’instant.' : 'Aucun résultat.'}</p>
-          {collections.length === 0 && <button className="adm-primary" type="button" onClick={onNew}><Plus size={17} weight="bold" /> Créer la première</button>}
-        </div>
+        <button type="button" className="st-empty" onClick={onNew}>
+          <ImageIcon size={34} weight="light" />
+          <strong>{collections.length === 0 ? 'Créez votre première collection' : 'Aucun résultat'}</strong>
+          {collections.length === 0 && <span>Ajoutez vos photos et envoyez le lien à votre client.</span>}
+        </button>
       ) : (
-        <div className="adm-grid">
-          {shown.map((c, index) => (
-            <article className="adm-card" key={c.id}>
-              <div className="adm-card__media">
-                <button type="button" className="adm-card__cover" onClick={() => onOpen(c.slug)} aria-label={`Ouvrir la collection de ${c.client}`}>
-                  {c.cover ? <img src={photoUrl(c.cover)} alt="" loading="lazy" /> : <span className="adm-card__blank"><ImageIcon size={40} weight="thin" /><span>Votre prochaine histoire</span></span>}
-                  <span className="adm-card__open">Ouvrir la collection <ArrowUpRight size={20} /></span>
-                </button>
-                <button type="button" className="adm-card__del" onClick={() => onDelete(c)}
-                  aria-label={`Supprimer la galerie de ${c.client}`} title="Supprimer cette galerie">
-                  <Trash size={15} />
-                </button>
+        <div className="st-cards">
+          {shown.map((c) => (
+            <article className="st-card" key={c.id}>
+              <button type="button" className="st-card__cover" onClick={() => onOpen(c.slug)} aria-label={`Ouvrir ${c.client}`}>
+                {c.cover ? <img src={photoUrl(c.cover)} alt="" loading="lazy" /> : <span><ImageIcon size={30} weight="thin" /></span>}
+                {c.selectionCount > 0 && <b className="st-card__flag"><Check size={12} weight="bold" /> Sélection reçue</b>}
+              </button>
+              <div className="st-card__body">
+                <h2><button type="button" onClick={() => onOpen(c.slug)}>{c.client}</button></h2>
+                <p><i className={c.status === 'publié' ? 'is-live' : ''} />{c.status === 'publié' ? 'Publiée' : 'Brouillon'} · {c.photoCount} photo{c.photoCount === 1 ? '' : 's'} · {c.collectionType === 'school' ? 'École' : c.mode === 'download' ? 'Livraison' : 'Sélection'}</p>
               </div>
-              <div className="adm-card__details">
-                <div className="adm-card__meta"><span>{String(index + 1).padStart(2, '0')}</span><span>{c.photoCount} photo{c.photoCount === 1 ? '' : 's'}</span><span className={`adm-tag ${c.status === 'publié' ? 'is-live' : ''}`}>{c.status}</span></div>
-                <h2><button type="button" onClick={() => onOpen(c.slug)}>{c.client}<ArrowUpRight size={22} weight="light" /></button></h2>
-                <p>{c.title || 'Collection privée'}{c.selectionCount > 0 && <strong className="adm-card__flag"><Check size={13} /> Sélection reçue</strong>}</p>
-                <span className="adm-mode-badge">{c.collectionType === 'school' ? 'École · ' : ''}{modeLabel(c.mode)}</span>
-              </div>
+              <button type="button" className="st-card__del" onClick={() => onDelete(c)} aria-label={`Supprimer ${c.client}`} title="Supprimer"><Trash size={15} /></button>
             </article>
           ))}
         </div>
       )}
-    </>
+    </div>
   );
 }
 
@@ -236,45 +233,37 @@ function NewCollection({ onCancel, onCreate }) {
   };
 
   return (
-    <div className="adm-form-wrap">
-      <button className="adm-back" type="button" onClick={onCancel}><CaretLeft size={18} /> Collections</button>
-      <header className="adm-form-heading">
-        <p className="adm-eyebrow">Une nouvelle histoire</p>
-        <h1>Créer une collection.</h1>
-        <p>Préparez un espace personnel pour les images de votre client.</p>
-      </header>
-      <form className="adm-form" onSubmit={submit}>
-        <fieldset className="adm-form-section">
-          <legend><span>01</span> La séance</legend>
-          <div className="adm-settings__row">
-            <label>Nom du client
-              <input value={form.client} onChange={set('client')} placeholder="p. ex. : Jessie et Ryan" required autoFocus />
-            </label>
-            <SessionTitle value={form.title} onChange={set('title')} disabled={busy} />
-          </div>
-          <label>Date de l’événement
+    <div className="st-new">
+      <button className="st-back" type="button" onClick={onCancel}><ArrowLeft size={16} /> Collections</button>
+      <form className="st-new__card" onSubmit={submit}>
+        <h1>Nouvelle collection</h1>
+        <label className="st-field">Nom de la collection
+          <input value={form.client} onChange={set('client')} placeholder="p. ex. : Famille Tremblay" required autoFocus />
+        </label>
+        <div className="st-row">
+          <SessionTitle value={form.title} onChange={set('title')} disabled={busy} />
+          <label className="st-field"><span>Date <small>facultatif</small></span>
             <input type="date" value={form.eventDate} onChange={set('eventDate')} />
           </label>
-          {slug && <p className="adm-hint">Adresse de la galerie : <code>behnjproductions.ca/galerie/{slug}</code></p>}
-        </fieldset>
-        <fieldset className="adm-form-section">
-          <legend><span>02</span> L’expérience client</legend>
-          <GalleryMode collectionType={form.collectionType} onTypeChange={set('collectionType')} value={form.mode} onChange={set('mode')} disabled={busy} />
-          <label>Mot de passe de la galerie
-            <input value={form.password} onChange={set('password')} placeholder="Laissez vide pour un accès sans mot de passe" />
+        </div>
+        <GalleryMode collectionType={form.collectionType} onTypeChange={set('collectionType')} value={form.mode} onChange={set('mode')} disabled={busy} />
+        <details className="st-more">
+          <summary>Options avancées</summary>
+          <label className="st-field"><span>Mot de passe <small>facultatif</small></span>
+            <input value={form.password} onChange={set('password')} placeholder="Vide = accès avec le lien seulement" />
           </label>
-          {form.mode === 'selection' && <><div className="adm-settings__row">
-            <label><span>Nombre de photos incluses <small>facultatif</small></span>
+          {form.mode === 'selection' && <div className="st-row">
+            <label className="st-field"><span>Photos incluses <small>facultatif</small></span>
               <input type="number" min="1" value={form.maxPicks} onChange={set('maxPicks')} placeholder="p. ex. : 15" />
             </label>
-            <label>Photo supplémentaire ($ CAD)
+            <label className="st-field">Photo supplémentaire ($)
               <input type="number" min="0" value={form.extraPrice} onChange={set('extraPrice')} placeholder="25" />
             </label>
-          </div>
-          <p className="adm-hint">Les photos choisies au-delà du forfait sont calculées à ce prix. Le total apparaît dans le courriel de sélection.</p></>}
-        </fieldset>
-        {error && <p className="adm-error" role="alert">{error}</p>}
-        <div className="adm-form__footer"><button className="adm-ghost" type="button" onClick={onCancel}>Annuler</button><button className="adm-primary" type="submit" disabled={busy}>{busy ? 'Création…' : 'Créer la collection'}<ArrowRight size={19} /></button></div>
+          </div>}
+        </details>
+        {slug && <p className="st-hint">Lien : behnjproductions.ca/galerie/{slug}</p>}
+        {error && <p className="st-alert" role="alert">{error}</p>}
+        <div className="st-new__foot"><button className="st-btn" type="button" onClick={onCancel}>Annuler</button><button className="st-btn st-btn--primary" type="submit" disabled={busy}>{busy ? 'Création…' : 'Créer la collection'}</button></div>
       </form>
     </div>
   );
@@ -341,6 +330,12 @@ function Editor({ slug, onBack, onChanged }) {
   const sectionRef = useRef('');
   sectionRef.current = sectionName;
   const [picked, setPicked] = useState(() => new Set());
+  const [pane, setPane] = useState('photos'); // photos | selections | downloads | settings
+  const [activeSet, setActiveSet] = useState(null);
+  const [extraSets, setExtraSets] = useState([]);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [dropActive, setDropActive] = useState(false);
+  const mainInputRef = useRef(null);
   const togglePicked = (photoId) => setPicked((previous) => { const next = new Set(previous); if (next.has(photoId)) next.delete(photoId); else next.add(photoId); return next; });
 
   const reload = useCallback(async () => {
@@ -542,6 +537,158 @@ function Editor({ slug, onBack, onChanged }) {
   const downloadMode = c.mode === 'download';
   const webPhotoCount = visiblePhotos.filter((p) => p.downloadQuality !== 'original').length;
   const selectionEntries = combineSelections(school ? data.selections.filter((s) => s.studentId === studentId && studentId) : data.selections, c.slug === 'metal-7');
+
+  if (!school) {
+    const sets = downloadMode
+      ? PHOTO_CATEGORIES.map((cat) => ({ id: cat.id, label: cat.label.charAt(0) + cat.label.slice(1).toLowerCase(), count: categoryPhotos(data.photos, cat.id).length }))
+      : [{ id: '', label: 'Toutes les photos', count: data.photos.length },
+        ...[...new Set([...sectionsInUse, ...extraSets])].map((name) => ({ id: name, label: name, count: data.photos.filter((p) => p.section === name).length }))];
+    const currentSet = activeSet ?? (downloadMode ? 'full' : '');
+    const setPhotos = downloadMode ? categoryPhotos(data.photos, currentSet) : currentSet ? data.photos.filter((p) => p.section === currentSet) : data.photos;
+    const currentLabel = sets.find((x) => x.id === currentSet)?.label || 'Toutes les photos';
+    const busy = Boolean(upload) || saving;
+    const chooseSet = (id) => { setActiveSet(id); setPane('photos'); setPicked(new Set()); if (!downloadMode) setSectionName(id); };
+    const sendFiles = (files) => addFiles(files, downloadMode ? currentSet : 'full');
+    const newSet = () => {
+      const name = window.prompt('Nom de la nouvelle section (ex. Cérémonie, Soirée)');
+      if (!name || !name.trim()) return;
+      const clean = name.trim().slice(0, 60);
+      setExtraSets((prev) => (prev.includes(clean) ? prev : [...prev, clean]));
+      chooseSet(clean);
+    };
+    const selectionCount = selectionEntries.length;
+    return (
+      <div className="st-editor">
+        <aside className="st-ed-side">
+          <button className="st-back" type="button" onClick={() => onBack(false)}><ArrowLeft size={16} /> Collections</button>
+          <button className="st-cover" type="button" onClick={() => coverInputRef.current?.click()} disabled={busy} title="Changer la photo de couverture">
+            {c.cover ? <img src={photoUrl(c.cover)} alt="" /> : <span><ImageIcon size={28} weight="thin" /> Ajouter une couverture</span>}
+            <em>Changer la couverture</em>
+          </button>
+          <input ref={coverInputRef} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={(e) => { uploadCover(e.target.files?.[0]); e.target.value = ''; }} />
+          <h1 className="st-ed-title">{c.client}</h1>
+          <p className="st-ed-sub">{[c.title, formatDate(c.date)].filter(Boolean).join(' · ') || 'Collection privée'}</p>
+
+          <p className="st-side-label">{downloadMode ? 'Dossiers de livraison' : 'Sections'}</p>
+          <nav className="st-sets" aria-label="Sections de la collection">
+            {sets.map((x) => (
+              <button key={x.id || 'all'} type="button" className={pane === 'photos' && currentSet === x.id ? 'is-active' : ''} onClick={() => chooseSet(x.id)}>
+                <FolderSimple size={17} /> <span>{x.label}</span> <small>{x.count}</small>
+              </button>
+            ))}
+            {!downloadMode && <button type="button" className="st-sets__add" onClick={newSet}><FolderSimplePlus size={17} /> <span>Nouvelle section</span></button>}
+          </nav>
+
+          <p className="st-side-label">Collection</p>
+          <nav className="st-sets">
+            {!downloadMode && <button type="button" className={pane === 'selections' ? 'is-active' : ''} onClick={() => setPane('selections')}><Check size={17} /> <span>Sélections reçues</span> {selectionCount > 0 ? <b>{selectionCount}</b> : <small>0</small>}</button>}
+            {data.downloads?.length > 0 && <button type="button" className={pane === 'downloads' ? 'is-active' : ''} onClick={() => setPane('downloads')}><DownloadSimple size={17} /> <span>Téléchargements</span> <small>{data.downloads.length}</small></button>}
+            <button type="button" className={pane === 'settings' ? 'is-active' : ''} onClick={() => setPane('settings')}><GearSix size={17} /> <span>Réglages</span></button>
+          </nav>
+        </aside>
+
+        <section className="st-ed-main"
+          onDragOver={(e) => { if (pane !== 'photos') return; e.preventDefault(); setDropActive(true); }}
+          onDragLeave={(e) => { if (e.currentTarget.contains(e.relatedTarget)) return; setDropActive(false); }}
+          onDrop={(e) => { if (pane !== 'photos') return; e.preventDefault(); setDropActive(false); if (!busy) sendFiles(e.dataTransfer.files); }}>
+          <header className="st-topbar">
+            <button type="button" className={`st-status ${c.status === 'publié' ? 'is-live' : ''}`} disabled={busy}
+              onClick={() => patch({ status: c.status === 'publié' ? 'brouillon' : 'publié' })} title={c.status === 'publié' ? 'Cliquer pour dépublier' : 'Cliquer pour publier'}>
+              <i /> {c.status === 'publié' ? 'Publiée' : 'Brouillon'}
+            </button>
+            <span className="st-mode">{downloadMode ? 'Livraison' : 'Sélection'}{c.hasPassword ? <> · <Lock size={12} /> mot de passe</> : ''}</span>
+            <div className="st-topbar__actions">
+              <a className="st-btn" href={`/galerie/${c.slug}${preview}`} target="_blank" rel="noreferrer"><Eye size={17} /> Aperçu</a>
+              <button className="st-btn st-btn--dark" type="button" onClick={() => copy(link, 'lien')}>
+                {copied === 'lien' ? <><Check size={17} weight="bold" /> Lien copié</> : <><LinkSimple size={17} /> Partager</>}
+              </button>
+              <div className="st-menu">
+                <button className="st-btn st-btn--icon" type="button" aria-label="Plus d’options" aria-expanded={menuOpen} onClick={() => setMenuOpen((v) => !v)}><DotsThree size={22} weight="bold" /></button>
+                {menuOpen && <div className="st-menu__list" role="menu" onClick={() => setMenuOpen(false)}>
+                  {!downloadMode && <button type="button" role="menuitem" disabled={busy} onClick={protectPhotos}><ShieldCheck size={17} /> Appliquer le filigrane à toutes les photos</button>}
+                  {!downloadMode && <button type="button" role="menuitem" disabled={busy} onClick={verifyProofs}><ShieldCheck size={17} /> Vérifier le filigrane</button>}
+                  <button type="button" role="menuitem" onClick={() => setPane('settings')}><GearSix size={17} /> Réglages</button>
+                  <button type="button" role="menuitem" className="is-danger" disabled={busy} onClick={removeCollection}><Trash size={17} /> Supprimer la collection</button>
+                </div>}
+              </div>
+            </div>
+          </header>
+
+          {error && <p className="st-alert" role="alert">{error} <button type="button" onClick={() => setError('')} aria-label="Fermer"><X size={14} /></button></p>}
+          {proofProgress && <p className="st-note" role="status"><ShieldCheck size={16} /> {proofProgress}</p>}
+          {uploadFailures.length > 0 && <div className="st-alert" role="alert">
+            <div>{uploadFailures.map((failure, index) => <p key={index}>{failure.file.name} : {failure.message}</p>)}</div>
+            {!upload && uploadFailures.some((f) => f.retryable) && <button type="button" className="st-btn" disabled={saving} onClick={() => { const failed = uploadFailures.filter((f) => f.retryable); addFiles(failed.map((f) => f.file), failed[0].category, failed[0].studentId); }}>Réessayer</button>}
+          </div>}
+
+          {pane === 'photos' && <>
+            <div className="st-toolbar">
+              <div><h2>{currentLabel}</h2><p>{setPhotos.length} photo{setPhotos.length === 1 ? '' : 's'}{!downloadMode && ' · filigrane automatique'}</p></div>
+              <button className="st-btn st-btn--primary" type="button" disabled={busy} onClick={() => mainInputRef.current?.click()}><Plus size={18} weight="bold" /> Ajouter des photos</button>
+              <input ref={mainInputRef} type="file" accept="image/jpeg,image/png,image/webp" multiple hidden disabled={busy}
+                onChange={(e) => { sendFiles(e.target.files); e.target.value = ''; }} />
+            </div>
+
+            {setPhotos.length === 0 ? (
+              <button type="button" className="st-empty" disabled={busy} onClick={() => mainInputRef.current?.click()}>
+                <UploadSimple size={34} weight="light" />
+                <strong>Glissez vos photos ici</strong>
+                <span>ou cliquez pour les choisir · JPEG, PNG, WebP</span>
+              </button>
+            ) : (
+              <div className="st-grid">
+                {setPhotos.map((p) => (
+                  <figure key={p.id} className={`${picked.has(p.id) ? 'is-picked' : ''} ${c.cover === p.id ? 'is-cover' : ''}`}>
+                    <img src={`${photoUrl(p.id, !downloadMode ? 'proof' : 'thumb')}${!downloadMode ? `&v=${proofStamp}` : ''}`} alt={p.filename || ''} loading="lazy" />
+                    {!downloadMode && <button type="button" className="st-tile__pick" onClick={() => togglePicked(p.id)} aria-pressed={picked.has(p.id)} aria-label={`Sélectionner ${p.filename || 'la photo'}`}><Check size={13} weight="bold" /></button>}
+                    <div className="st-tile__tools">
+                      <button type="button" onClick={() => patch({ cover: p.id })} aria-label="Définir comme couverture" title="Couverture"><Star size={15} weight={c.cover === p.id ? 'fill' : 'regular'} /></button>
+                      <button type="button" onClick={() => removePhoto(p)} aria-label={`Retirer ${p.filename || 'la photo'}`} title="Retirer"><Trash size={15} /></button>
+                    </div>
+                    <figcaption>{p.filename}{p.section && currentSet === '' ? <span>{p.section}</span> : null}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            )}
+          </>}
+
+          {pane === 'selections' && <div className="st-pane">
+            {selectionEntries.length > 0 ? <Selection entries={selectionEntries} collection={c} copied={copied} copy={copy} />
+              : <div className="st-empty st-empty--static"><Check size={30} weight="light" /><strong>Aucune sélection reçue</strong><span>Quand votre client enverra son choix, il apparaîtra ici avec ses commentaires.</span></div>}
+          </div>}
+
+          {pane === 'downloads' && <div className="st-pane"><h2 className="st-pane__title">Téléchargements</h2><div style={{ overflowX: 'auto' }}><table className="st-table"><thead><tr><th>Date</th><th>Courriel</th><th>Dossier</th><th>Photos</th></tr></thead><tbody>{data.downloads.map((d) => <tr key={d.id}><td>{d.created_at} UTC</td><td>{d.email}</td><td>{PHOTO_CATEGORIES.find((x) => x.id === d.category)?.label || d.category}</td><td>{JSON.parse(d.photo_ids).length}</td></tr>)}</tbody></table></div></div>}
+
+          {pane === 'settings' && <div className="st-pane">
+            <Settings collection={c} onSave={patch} onDelete={removeCollection} disabled={busy} webPhotoCount={webPhotoCount} />
+          </div>}
+
+          {pane === 'photos' && picked.size > 0 && !downloadMode && (
+                <div className="st-pickbar">
+                  <span>{picked.size} sélectionnée{picked.size > 1 ? 's' : ''}</span>
+                  <label className="st-move"><ArrowsLeftRight size={16} />
+                    <select value="" disabled={busy} onChange={(e) => { if (e.target.value === '__none') assignSection(''); else if (e.target.value) assignSection(e.target.value); }}>
+                      <option value="">Déplacer vers…</option>
+                      {sets.filter((x) => x.id).map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}
+                      <option value="__none">Aucune section</option>
+                    </select>
+                  </label>
+                  <button type="button" className="st-btn" onClick={() => setPicked(new Set())}>Annuler</button>
+                </div>
+          )}
+          {dropActive && <div className="st-dropzone" aria-hidden="true"><UploadSimple size={40} weight="light" /><strong>Déposez pour ajouter à « {currentLabel} »</strong></div>}
+
+          {upload && <div className="st-upload" role="status">
+            <div className="st-upload__head"><strong>Envoi des photos</strong><span>{upload.done} / {upload.total}</span></div>
+            <div className="st-upload__bar"><i style={{ width: `${(upload.done / upload.total) * 100}%` }} /></div>
+            {upload.failed > 0 && <small>{upload.failed} erreur{upload.failed > 1 ? 's' : ''}</small>}
+          </div>}
+          {!upload && uploadResult && <div className="st-upload is-done" role="status"><div className="st-upload__head"><strong><Check size={15} weight="bold" /> {uploadResult}</strong><button type="button" onClick={() => setUploadResult(null)} aria-label="Fermer"><X size={14} /></button></div></div>}
+        </section>
+      </div>
+    );
+  }
+
 
   return (
     <div className="adm-editor">
@@ -924,22 +1071,19 @@ export function AdminPage() {
   };
 
   return (
-    <div className="adm admin-cinema">
-      <header className="adm-side">
-        <a className="adm-wordmark" href="/">BEHN J. PRODUCTIONS</a>
-        <span className="adm-studio-label">Espace studio</span>
+    <div className="adm admin-cinema studio">
+      <header className="st-header">
+        <a className="st-logo" href="/"><img src="/assets/behn-j-logo-transparent.png" alt="Behn J. Productions" /></a>
         <nav aria-label="Sections">
-          <button type="button" className="is-active" onClick={() => { setView({ name: 'list' }); refresh(); }}>
-            <ImageIcon size={19} /> Collections
-          </button>
+          <button type="button" className="is-active" onClick={() => { setView({ name: 'list' }); refresh(); }}>Collections</button>
         </nav>
-        <div className="adm-side__foot">
-          <a className="adm-side__home" href="/">← Voir le site</a>
-          <button className="adm-side__out" type="button" onClick={logout}><SignOut size={16} /> Se déconnecter</button>
+        <div className="st-header__end">
+          <a href="/">Voir le site</a>
+          <button type="button" onClick={logout}><SignOut size={16} /> Déconnexion</button>
         </div>
       </header>
 
-      <main className="adm-main">
+      <main className={`st-main${view.name === 'editor' ? ' is-editor' : ''}`}>
         {view.name === 'list' && (
           <CollectionList collections={collections} query={query} setQuery={setQuery}
             onNew={() => setView({ name: 'new' })} onOpen={(slug) => setView({ name: 'editor', slug })}
@@ -955,7 +1099,6 @@ export function AdminPage() {
             }} />
         )}
       </main>
-      <footer className="adm-footer"><span>Behn J. Productions</span><span>Chaque détail compte.</span></footer>
     </div>
   );
 }

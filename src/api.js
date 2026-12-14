@@ -102,8 +102,8 @@ export async function prepareImage(file, maxSide, quality, watermark = false) {
     const logoWidth = Math.min(width * 0.62, height * 0.9);
     const logoHeight = logoWidth * (logo.height / logo.width);
     context.save();
-    context.globalAlpha = 0.5;
-    context.shadowColor = 'rgba(0,0,0,0.45)';
+    context.globalAlpha = 0.1;
+    context.shadowColor = 'rgba(0,0,0,0)';
     context.shadowBlur = Math.max(4, logoWidth * 0.02);
     context.drawImage(logo, (width - logoWidth) / 2, (height - logoHeight) / 2, logoWidth, logoHeight);
     context.restore();

@@ -314,7 +314,7 @@ export default {
         'access-control-allow-origin': origin,
         'access-control-allow-credentials': 'true',
         'access-control-allow-headers': 'content-type,x-bjp-token',
-        'access-control-allow-methods': 'GET,POST,PATCH,DELETE,OPTIONS',
+        'access-control-allow-methods': 'GET,POST,PUT,PATCH,DELETE,OPTIONS',
       }
       : {};
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
@@ -778,6 +778,24 @@ async function route(request, env, url, path, ip) {
         throw error;
       }
       return json({ ok: true, section, count: ids.length });
+    }
+
+    /* ---------- original envoyé à part, en flux direct ----------
+       Le fichier passe tel quel vers R2 sans être analysé par le Worker :
+       un gros original lu avec formData() dépassait la limite de 10 ms de
+       calcul du forfait gratuit (erreur 503 « exceededCpu »). */
+    if (action === 'photos' && rest[3] && rest[4] === 'original' && method === 'PUT') {
+      const photo = await env.DB.prepare('SELECT * FROM photos WHERE id = ?').bind(rest[3]).first();
+      if (!photo || photo.collection_id !== collection.id) return json({ error: 'Photo introuvable.' }, 404);
+      const type = resolveOriginalType({ type: (request.headers.get('content-type') || '').split(';')[0].trim(), name: url.searchParams.get('name') || '' });
+      if (!type) return json({ error: 'L’original doit être une image JPEG, PNG ou WebP.' }, 400);
+      const size = Number(request.headers.get('content-length') || 0);
+      if (!request.body || !size || size > MAX_ORIGINAL_BYTES) return json({ error: 'L’original doit contenir une image de 75 Mo ou moins.' }, 413);
+      const originalKey = `collections/${collection.id}/${photo.id}-original.${ORIGINAL_TYPES[type]}`;
+      await env.BUCKET.put(originalKey, request.body, { httpMetadata: { contentType: type } });
+      if (photo.original_key && photo.original_key !== originalKey) await env.BUCKET.delete(photo.original_key);
+      await env.DB.prepare('UPDATE photos SET original_key = ? WHERE id = ?').bind(originalKey, photo.id).run();
+      return json({ ok: true, downloadQuality: 'original' });
     }
 
     /* ---------- téléversement d'une photo ---------- */

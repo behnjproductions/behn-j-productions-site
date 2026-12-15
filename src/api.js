@@ -99,13 +99,15 @@ export async function prepareImage(file, maxSide, quality, watermark = false) {
   bitmap.close?.();
   if (watermark === 'logo') {
     const logo = await loadWatermarkLogo();
-    const logoWidth = Math.min(width * 0.62, height * 0.9);
+    // Logo dans le tiers inférieur (sur le torse) pour ne pas cacher les visages.
+    const logoWidth = Math.min(width * 0.55, height * 0.8);
     const logoHeight = logoWidth * (logo.height / logo.width);
+    const logoY = Math.min(height * 0.8 - logoHeight / 2, height * 0.97 - logoHeight);
     context.save();
     context.globalAlpha = 0.1;
     context.shadowColor = 'rgba(0,0,0,0)';
     context.shadowBlur = Math.max(4, logoWidth * 0.02);
-    context.drawImage(logo, (width - logoWidth) / 2, (height - logoHeight) / 2, logoWidth, logoHeight);
+    context.drawImage(logo, (width - logoWidth) / 2, logoY, logoWidth, logoHeight);
     context.restore();
   } else if (watermark) {
     const barHeight = Math.max(24, height * 0.045);
@@ -122,4 +124,28 @@ export async function prepareImage(file, maxSide, quality, watermark = false) {
 
   const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', quality));
   return { blob, width, height };
+}
+
+/**
+ * Envoie l'original d'une photo déjà créée, en flux direct vers le Worker
+ * (requête PUT avec le fichier brut). Le Worker n'a rien à décoder : c'est ce
+ * qui évite l'erreur 503 « exceededCpu » sur les gros fichiers.
+ */
+export async function uploadOriginal(path, file, type) {
+  const local = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  if (!local && !active.token) throw new Error('Reconnectez-vous avant d’envoyer les photos.');
+  const base = local ? `/api${path}` : `https://bjp-galeries.behnjedy.workers.dev/api${path}`;
+  const headers = { 'content-type': type || file.type || 'application/octet-stream' };
+  if (active.token) headers['x-bjp-token'] = active.token;
+  const response = await fetch(`${base}?name=${encodeURIComponent(file.name)}`, {
+    method: 'PUT', body: file, headers, credentials: local ? 'include' : 'omit', signal: AbortSignal.timeout(300000),
+  });
+  let data = null;
+  try { data = await response.json(); } catch { /* réponse vide */ }
+  if (!response.ok) {
+    const error = new Error((data && data.error) || `Erreur ${response.status}`);
+    error.status = response.status;
+    throw error;
+  }
+  return data;
 }

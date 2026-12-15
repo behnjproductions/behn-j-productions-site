@@ -5,7 +5,7 @@ import {
   MagnifyingGlass, Plus, SignOut, Star, Trash, UploadSimple, Warning, X,
   ArrowLeft, DotsThree, Eye, GearSix, LinkSimple, FolderSimple, FolderSimplePlus, ShieldCheck, ArrowsLeftRight,
 } from '@phosphor-icons/react';
-import { api, clearSession, photoUrl, prepareImage, saveSession, useSession } from './api.js';
+import { api, clearSession, photoUrl, prepareImage, saveSession, uploadOriginal, useSession } from './api.js';
 import './admin-cinema.css';
 import './admin-studio.css';
 
@@ -399,19 +399,13 @@ function Editor({ slug, onBack, onChanged }) {
         form.append('height', String(web.height));
         form.append('web', web.blob, 'web.jpg');
         form.append('thumb', thumb.blob, 'thumb.jpg');
-        if (downloadMode) {
-          // Le navigateur ne rapporte pas toujours le bon type MIME (file.type)
-          // même pour un JPEG/PNG/WebP valide : on renvoie le fichier avec le type
-          // déduit de son extension, sinon le serveur le refuse malgré l'aperçu
-          // qui, lui, se fie à l'extension.
-          const correctedType = resolvedDownloadType(file);
-          const original = correctedType && correctedType !== file.type
-            ? new File([file], file.name, { type: correctedType })
-            : file;
-          form.append('original', original, file.name);
-        }
         const result = await api(`/admin/collections/${slug}/photos`, { method: 'POST', body: form });
         photoSaved = true;
+        if (downloadMode) {
+          // L'original part ensuite seul, en flux direct (voir uploadOriginal).
+          // Le type est déduit de l'extension si le navigateur ne le donne pas.
+          await uploadOriginal(`/admin/collections/${slug}/photos/${result.photo.id}/original`, file, resolvedDownloadType(file) || file.type);
+        }
         savedCount += 1;
         if (data.collection.mode !== 'download') {
           const proof = await prepareImage(file, 1200, 0.78, data.collection.collectionType === 'school' ? true : 'logo');

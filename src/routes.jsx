@@ -35,7 +35,7 @@ export const ROUTES = {
     component: SitesWebV3,
     title: "Sites web sur mesure | Behn J. Productions — Sept-Îles",
     description:
-      "Des sites web faits sur mesure à Sept-Îles, avec vos propres photos. À partir de 450 $ : Une page, Vitrine 900 $, Essentiel 1 500 $ et Signature 1 800 $.",
+      "Des sites web faits sur mesure à Sept-Îles, avec vos propres photos. À partir de 295 $ : Une page, Vitrine 750 $, Essentiel 1 295 $ et Signature 1 795 $, hébergement inclus.",
   },
   "/realisations": {
     component: RealisationsV3,

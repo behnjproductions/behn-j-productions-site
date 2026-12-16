@@ -147,8 +147,9 @@ export function SitesWebV3() {
     </div></section>
     <section className="plans" id="forfaits"><div className="wrap"><h2>Des forfaits clairs<span className="dot">.</span></h2>
       <div className="pg">{PLANS.map(([n, p, l, it, r]) => <article key={n} className={r ? 'plan rec' : 'plan'}>{r && <span className="badge">Recommandé</span>}<span className="k">{n}</span><b>{p}</b><p>{l}</p><ul>{it.map((x) => <li key={x}>{x}</li>)}</ul></article>)}</div>
-      <p className="pnote">Premier mois de corrections inclus. Paiement en deux versements : 50 % à la signature, 50 % à la mise en ligne.</p></div></section>
-    <Steps items={[['On se parle', 'Vous m’expliquez votre entreprise, vos clients et ce que vous voulez qu’ils fassent en arrivant sur votre site.'], ['Je vous photographie', 'Vos vraies images, pas des photos de banque : vous, votre équipe, vos lieux, votre travail.'], ['Je construis votre site', 'Un design fait pour vous, jamais un gabarit. Vous le voyez avant qu’il soit en ligne.'], ['On ajuste ensemble', 'Le premier mois est inclus : deux rondes de corrections et une rencontre par semaine.']]} note="Après le premier mois : 150 $ ouvre quatre semaines d’ajustements, puis 70 $ de l’heure." />
+      <p className="pnote"><b>Option séance photo professionnelle : + 250 $</b>, pour des images de vous et de votre entreprise, à ajouter à n’importe quel forfait.</p>
+      <p className="pnote">Après la période incluse, l’hébergement est de 12 $ par mois. Nom de domaine aux frais du client. Premier mois de corrections inclus. Paiement en deux versements : 50 % à la signature, 50 % à la mise en ligne. Taxes non applicables.</p></div></section>
+    <Steps items={[['On se parle', 'Vous m’expliquez votre entreprise, vos clients et ce que vous voulez qu’ils fassent en arrivant sur votre site.'], ['Vos images', 'Vos photos, ou une séance avec moi en option : vous, votre équipe, vos lieux, votre travail. Jamais de photos de banque.'], ['Je construis votre site', 'Un design fait pour vous, jamais un gabarit. Vous le voyez avant qu’il soit en ligne.'], ['On ajuste ensemble', 'Le premier mois est inclus : deux rondes de corrections et une rencontre par semaine.']]} note="Après le premier mois : 150 $ ouvre quatre semaines d’ajustements, puis 70 $ de l’heure." />
   </V3Page>;
 }
 

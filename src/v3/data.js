@@ -25,7 +25,7 @@ export const HOME_SERVICES = [
   ['l/photo-corporatif', 'Portraits professionnels', 'Au studio ou dans vos bureaux, pour une personne ou toute une équipe.', '105 $ · 3 photos retouchées', '/services#photographie'],
   ['fb_01', 'Événements et entreprises', 'Colloques, fêtes de Noël, lancements : 50 à 60 photos importantes par heure, livrées en 4 jours.', '160 $ / h', '/services#photographie'],
   ['sel_13', 'Vidéo et webdiffusion', 'Récaps, témoignages, captation multicaméra et webdiffusion de vos événements.', 'Sur soumission', '/services#video'],
-  [null, 'Sites web', 'Un site qui vous ressemble, avec vos vraies photos, pensé pour être trouvé. Ce site en est un exemple.', 'À partir de 450 $', '/sites-web'],
+  [null, 'Sites web', 'Un site qui vous ressemble, avec vos vraies photos, pensé pour être trouvé. Ce site en est un exemple.', 'À partir de 295 $', '/sites-web'],
 ];
 
 // Projets de l'accueil : [image, catégorie, titre, texte, large, filtre]
@@ -43,7 +43,7 @@ export const SERVICES = [
   ['photographie', 'l/photo-mariage', 'Photographie', 'Mariages, séances, portraits, événements. Des moments vrais, cadrés avec intention. Je prends le temps, je reste discret, et chaque image est retouchée à la main.', [['Mariages', 'dès 850 $'], ['Séances photo', 'dès 125 $'], ['Portraits professionnels', '105 $'], ['Événements et entreprises', '160 $ / h']], 'Demander une séance', '/contact?type=Mariage'],
   ['video', 'l/video', 'Vidéo', 'Production, réalisation, drone. Plus que des vidéos : des émotions en mouvement. Mariages, entreprises, promotions et récapitulatifs d’événements, du tournage au montage.', [['Récaps d’événements'], ['Vidéos promotionnelles et témoignages'], ['Mariages en vidéo']], 'Parler de ma vidéo', '/contact?type=Vid%C3%A9o'],
   ['webdiffusion', 'l/diffusion', 'Webdiffusion', 'En direct, sur toutes les plateformes. Votre événement diffusé en qualité professionnelle, pour ceux qui ne peuvent pas être dans la salle.', [['Colloques, congrès et conférences'], ['Jeux sportifs, tournois et championnats'], ['Assemblées générales et rencontres communautaires'], ['Conseils municipaux et consultations publiques']], 'Planifier une webdiffusion', '/contact?type=Diffusion%20web'],
-  ['sites-web', 'l/site-danysa', 'Sites web', 'Création web, design graphique, identité visuelle. Un site qui vous ressemble, avec vos vraies photos, pensé pour être trouvé.', [['Site d’une page', '450 $'], ['Vitrine', '900 $'], ['Essentiel', '1 500 $'], ['Signature', '1 800 $']], 'Voir les sites web', '/sites-web'],
+  ['sites-web', 'l/site-danysa', 'Sites web', 'Création web, design graphique, identité visuelle. Un site qui vous ressemble, avec vos vraies photos, pensé pour être trouvé.', [['Site d’une page', '295 $'], ['Vitrine', '750 $'], ['Essentiel', '1 295 $'], ['Signature', '1 795 $']], 'Voir les sites web', '/sites-web'],
   ['systemes', 'l/systemes', 'Systèmes sur mesure', 'Automatisation et intelligence assistée. Expliquez-moi une tâche en 30 minutes : je vous livre un système qui la fait seul.', [['Courriels et réponses aux clients'], ['Soumissions, relances et facturation'], ['Rapports, documents et saisie de données'], ['Contenu pour les réseaux sociaux']], 'Découvrir', '/systemes-ia'],
   ['ecoles', 'l/ecoles', 'Écoles', 'Pour les écoles et les parents : photos scolaires et finissants, avec un espace en ligne où les parents voient et commandent les photos de leur enfant.', [['Photos scolaires'], ['Finissants'], ['Espace parents en ligne']], 'Parler de mon école', '/contact?type=%C3%89cole'],
 ];
@@ -56,12 +56,13 @@ export const SITES = [
   ['broadcast', 'Gnosys Broadcast', 'broadcast.gnosys.ca', 'https://broadcast.gnosys.ca', 'Les visiteurs comparent les forfaits et téléchargent le logiciel pour Mac.'],
   ['vicky', 'Vicky Lelièvre, Services Conseils', 'vickylelievre.ca', 'https://vickylelievre.ca', 'Ses clients découvrent ses services en français et en innu-aimun, puis la contactent.'],
   ['ecole', 'École Photo', 'behnjphotos.ca', 'https://behnjphotos.ca', 'Les parents voient et commandent les photos de leur enfant en ligne, sans papier.'],
+  ['fleuris', 'Fleuris ta Vie', 'fleuristavie.com', 'https://fleuristavie.com', 'Les femmes découvrent l’accompagnement de Karine et s’inscrivent à son test gratuit.'],
   ['studio', 'Gnosys Studio', 'studio.gnosys.ca', 'https://studio.gnosys.ca', 'Les films sont montrés en grand, et les demandes de devis arrivent du site.'],
 ];
 
 export const PLANS = [
-  ['Une page', '450 $', 'L’essentiel pour être en ligne.', ['Une page simple et soignée', 'Adaptée au téléphone'], false],
-  ['Vitrine', '900 $', 'Une page, faite pour qu’on vous appelle.', ['Une page complète et fonctionnelle', 'Adaptée au téléphone', 'En ligne pendant 2 ans'], false],
-  ['Essentiel', '1 500 $', 'Quatre pages et vos propres photos.', ['Quatre pages', 'Une séance photo incluse', 'Adapté au téléphone', 'Formulaire de contact'], false],
-  ['Signature', '1 800 $', 'Tout inclus, pour être trouvé.', ['Quatre pages', 'Une séance photo incluse', 'Référencement complet sur Google', 'Réservation d’appels en ligne'], true],
+  ['Une page', '295 $', 'L’essentiel pour être en ligne.', ['Une page simple et soignée', 'Adaptée au téléphone', 'Hébergement inclus 2 ans'], false],
+  ['Vitrine', '750 $', 'Une page, faite pour qu’on vous appelle.', ['Une page complète et fonctionnelle', 'Bouton d’appel et formulaire de contact', 'Carte Google Maps et heures d’ouverture', 'Hébergement inclus 2 ans'], false],
+  ['Essentiel', '1 295 $', 'Quatre pages, prêtes à travailler pour vous.', ['Quatre pages', 'Formulaire de contact', 'Référencement Google de base', 'Adapté au téléphone', 'Hébergement inclus 5 ans'], false],
+  ['Signature', '1 795 $', 'Le plus complet, pour être trouvé.', ['Quatre pages', 'Référencement complet sur Google', 'Réservation d’appels en ligne', 'Formulaire de contact', 'Hébergement inclus 10 ans'], true],
 ];

@@ -57,6 +57,7 @@ export const SITES = [
   ['vicky', 'Vicky Lelièvre, Services Conseils', 'vickylelievre.ca', 'https://vickylelievre.ca', 'Ses clients découvrent ses services en français et en innu-aimun, puis la contactent.'],
   ['ecole', 'École Photo', 'behnjphotos.ca', 'https://behnjphotos.ca', 'Les parents voient et commandent les photos de leur enfant en ligne, sans papier.'],
   ['fleuris', 'Fleuris ta Vie', 'fleuristavie.com', 'https://fleuristavie.com', 'Les femmes découvrent l’accompagnement de Karine et s’inscrivent à son test gratuit.'],
+  ['ckau', 'Radio CKAU Kushapetsheken', 'ckau.com', 'https://ckau.com', 'Les auditeurs écoutent la radio en direct et jouent au bingo en temps réel, sans délai.'],
   ['studio', 'Gnosys Studio', 'studio.gnosys.ca', 'https://studio.gnosys.ca', 'Les films sont montrés en grand, et les demandes de devis arrivent du site.'],
 ];
 

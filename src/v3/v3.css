@@ -271,3 +271,10 @@ html:has(.v3){scroll-padding-top:90px}html.lenis{scroll-behavior:auto}html.lenis
 .v3 .popin .success-state{padding:0;background:transparent}
 .v3 dialog.pop .modal-backdrop{position:fixed}
 @media(max-width:520px){.v3 dialog.pop{width:100vw;max-height:100dvh;height:100dvh;border-radius:0;margin:0}}
+
+/* Promo : séances photo avant le bal */
+.v3 .balp{padding:clamp(60px,8vw,110px) 0 0}
+.v3 .balp a{display:block;overflow:hidden;border-radius:6px;box-shadow:0 30px 70px -30px rgba(22,17,15,.55)}
+.v3 .balp img{display:block;width:100%;height:auto;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.v3 .balp a:hover img{transform:scale(1.015)}
+.v3 .balp a:focus-visible{outline:2px solid #FFB604;outline-offset:4px}

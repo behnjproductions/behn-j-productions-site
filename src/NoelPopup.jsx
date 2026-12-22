@@ -16,6 +16,17 @@ const PROMOS = [
     type: 'Famille',
     cta: 'Plus d’infos',
   },
+  {
+    id: 'bal-2027',
+    start: '2026-12-22T00:00:00-05:00',
+    end: '2027-05-30T00:00:00-04:00',
+    kicker: 'Bal des finissants 2027',
+    title: 'Ta séance photo avant le bal',
+    details: 'Places limitées le jour du bal',
+    img: '/assets/v3/promo/bal-2027-vignette.webp',
+    type: 'Bal de finissants',
+    cta: 'Réserver',
+  },
   // Exemple pour plus tard (remplir avec la vraie offre avant de l'activer) :
   // { id: 'finissants-uqac-2027', start: '2027-01-15T00:00:00-05:00', end: '2027-02-28T00:00:00-05:00',
   //   kicker: 'Finissants UQAC', title: '…', details: '…', img: '/assets/…', type: 'École', cta: 'Réserver' },

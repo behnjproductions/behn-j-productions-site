@@ -63,6 +63,10 @@ export function HomeV3() {
       <div className="row rev"><div className="t"><Figs list={GALLERY.slice(6)} /><Figs list={GALLERY.slice(6)} hidden /></div></div>
     </section>
 
+    <section className="balp" aria-label="Séances photo avant le bal"><div className="wrap">
+      <a className="rv" href="/contact?type=Bal%20de%20finissants"><picture><source media="(max-width: 760px)" srcSet="/assets/v3/promo/bal-2027-mobile.webp" width="1080" height="1350" /><img src="/assets/v3/promo/bal-2027-web.webp" width="1920" height="1080" loading="lazy" alt="Bal des finissants 2027 : ta séance photo avant le bal. Réserve ta date, places limitées le jour du bal." /></picture></a>
+    </div></section>
+
     <section className="bn"><div className="wrap">
       <h2>Proche, rapide, et exigeant sur l’image.</h2>
       <div className="bg">

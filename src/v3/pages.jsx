@@ -18,7 +18,8 @@ export function HomeV3() {
           <div className="ctas rv"><Btn href="#contact" data-popup>Démarrer un projet</Btn><Btn href="#realisations" ghost dir="d">Voir les réalisations</Btn></div>
         </div>
         <div className="side rv"><span className="tag">Côte-Nord, Québec</span>
-          <figure className="reel"><img src={IMG('fb_11')} alt="Chanteur innu sur scène au Festival Innu Nikamu, veste traditionnelle brodée" /><small><b>Festival Innu Nikamu</b>Couverture photo · scène et artistes</small></figure>
+          {/* Avant la promo du bal : <figure className="reel"><img src={IMG('fb_11')} alt="Chanteur innu sur scène au Festival Innu Nikamu, veste traditionnelle brodée" /><small><b>Festival Innu Nikamu</b>Couverture photo · scène et artistes</small></figure> */}
+          <a className="reel" href="/contact?type=Bal%20de%20finissants"><img src="/assets/v3/promo/bal-2027-hero.webp" alt="Finissante en robe rouge près d’une décapotable, séance photo avant le bal" /><small><b>Bal des finissants 2027</b>Ta séance photo avant le bal</small></a>
           <div className="panel rv">
             <div><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" /><circle cx="17" cy="9" r="2.4" /><path d="M3 19a6 6 0 0 1 12 0M14.5 19a4.5 4.5 0 0 1 7-3.7" /></svg><b data-n="200" data-s="+">200+</b><span>clients accompagnés</span></div>
             <div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></svg><b>2013</b><span>dans l’image depuis</span></div>

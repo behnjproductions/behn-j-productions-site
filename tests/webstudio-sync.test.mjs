@@ -5,16 +5,31 @@ const id='11111111-1234-4234-8234-123456789abc';
 const listed={id,jobId:id,version:34,target:'production',domains:[domain]};
 const live={version:'32'};
 const status={...listed,status:'success',completedAt:'2026-12-29T08:00:00Z'};
-const job={id,version:34};
+const job={id,version:34,target:'production'};
+const staging={...listed,target:'staging'};
+const stagingJob={...job,target:'staging'};
+const wrongDomains=[[],['demo'],[domain,'demo'],['demo',domain],[domain,domain],domain,undefined];
 test('BJP · la dernière publication BJP prévaut, jamais une autre cible ou une ancienne version',()=>{
-  assert.deepEqual(candidate([{...listed,version:33},{...listed,version:35,target:'staging'},listed],live),job);
-  for(const wrong of [{version:31},{target:'staging'},{domains:['demo']}]) assert.equal(candidate([{...listed,...wrong}],live),null);
+  assert.deepEqual(candidate([{...staging,version:33},{...listed,version:35,target:'draft'},listed],live),job);
+  assert.deepEqual(candidate([{...listed,domains:['demo',domain]}],live),job);
+  for(const wrong of [{version:31},{target:'draft'},{domains:['demo']}]) assert.equal(candidate([{...listed,...wrong}],live),null);
   assert.equal(candidate([{...listed,version:32}],{...live,publication:marker(id)}),null);
   assert.equal(candidate([listed],{version:'34'}),null);
   assert.equal(candidate([listed],{version:'35'}),null);
   assert.throws(()=>candidate([{...listed,jobId:'draft'}],live));
   assert.throws(()=>candidate([{...listed,id:'',jobId:''}],live));
   assert.equal(marker(id).length,16);
+});
+test('BJP · Publish sur le seul sous-domaine BJP déclenche une mise à jour unique',()=>{
+  const previous={...listed,version:33};
+  assert.deepEqual(candidate([previous,staging],{version:'33'}),stagingJob);
+  assert.equal(candidate([staging],{version:'34'}),null);
+  assert.equal(candidate([staging],{version:'35'}),null);
+  assert.throws(()=>candidate([{...staging,jobId:'draft'}],live));
+  for(const domains of wrongDomains) {
+    assert.equal(candidate([{...staging,domains}],live),null);
+    assert.deepEqual(candidate([{...staging,version:35,domains},listed],live),job);
+  }
 });
 test('BJP · succès confirmé pour le même domaine et la même version',()=>{
   assert(completed(job,status));
@@ -24,14 +39,32 @@ test('BJP · succès confirmé pour le même domaine et la même version',()=>{
   for(const bad of [{id:'draft'},{version:35},{target:'staging'},{domains:['autre']}])
     assert.throws(()=>completed(job,{...status,...bad}));
 });
+test('BJP · une publication staging doit être terminée sur la cible exacte',()=>{
+  const result={...status,target:'staging'};
+  assert(completed(stagingJob,result));
+  for(const state of ['pending','failed','cancelled','error',undefined])
+    assert(!completed(stagingJob,{...result,status:state}));
+  assert(!completed(stagingJob,{...result,completedAt:null}));
+  for(const bad of [{id:'draft'},{version:35},{target:'production'},...wrongDomains.map(domains=>({domains}))])
+    assert.throws(()=>completed(stagingJob,{...result,...bad}));
+});
 test('BJP · le paquet doit appartenir à cette publication, avec les neuf pages',()=>{
-  const build={...job,projectId,deployment:{...listed,destination:'saas'},instances:[],
+  const build={id,version:job.version,projectId,deployment:{...listed,destination:'saas'},instances:[],
     pages:{pages:pages.map(name=>({path:name==='index'?'':'/'+name}))}};
   const data={projectDomain:domain,build};
   validateSnapshot(job,data);
+  assert.throws(()=>validateSnapshot(stagingJob,data));
+  const deployment={...staging,destination:'saas'};
+  const snapshot={...data,build:{...build,deployment}};
+  validateSnapshot(stagingJob,snapshot);
+  assert.throws(()=>validateSnapshot(job,snapshot));
+  assert.throws(()=>validateSnapshot(stagingJob,{...snapshot,projectDomain:'demo'}));
+  for(const domains of wrongDomains)
+    assert.throws(()=>validateSnapshot(stagingJob,{...data,build:{...build,deployment:{...deployment,domains}}}));
   for(const bad of [{id:'draft'},{version:36},{projectId:'test'},{deployment:undefined},
     {pages:{pages:[]}},{resources:[{}]},{instances:[['id',{component:'Custom'}]]}])
-    assert.throws(()=>validateSnapshot(job,{...data,build:{...build,...bad}}));
+    for(const [release,source] of [[job,data],[stagingJob,snapshot]])
+      assert.throws(()=>validateSnapshot(release,{...source,build:{...source.build,...bad}}));
 });
 test('BJP · lien limité au projet et au serveur de confiance',()=>{
   const base='https://p-'+projectId+'.apps.webstudio.is';

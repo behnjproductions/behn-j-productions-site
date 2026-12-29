@@ -5,7 +5,12 @@ export const projectId = 'e228b60f-dc06-4759-a117-9d8515c3bb41';
 export const domain = 'behn-j-productions-u7e6o';
 export const pages = ['index','a-propos','services','sites-web','contact','realisations','systemes-ia','bureau','editeur'];
 const uuid = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/;
-const target = job => job.target === 'production' && Array.isArray(job.domains) && job.domains.includes(domain);
+// Le bouton Publish envoie la vitrine au sous-domaine Webstudio de BJP en « staging ».
+function target(job) {
+  if (!Array.isArray(job.domains)) return false;
+  if (job.target === 'staging') return job.domains.length === 1 && job.domains[0] === domain;
+  return job.target === 'production' && job.domains.includes(domain);
+}
 export const marker = id => createHash('sha256').update(id).digest('hex').slice(0,16);
 
 export function connection(link) {
@@ -28,18 +33,20 @@ export function candidate(list, current) {
   // La version 32 a déjà été mise en ligne manuellement. Premier raccord une seule fois.
   if (job.version < +current.version || (job.version === +current.version &&
       (job.version !== 32 || current.publication))) return null;
-  return {id:job.id,version:job.version};
+  return {id:job.id,version:job.version,target:job.target};
 }
 
 export function completed(job, status) {
-  assert(status.id===job.id && status.version===job.version && target(status),'Publication incohérente');
+  assert(status.id===job.id && status.version===job.version &&
+    status.target===job.target && target(status),'Publication incohérente');
   return status.status==='success' && Number.isFinite(Date.parse(status.completedAt));
 }
 
 export function validateSnapshot(job, data) {
   const b=data.build;
   assert(data.projectDomain===domain && b.projectId===projectId && b.id===job.id &&
-    b.version===job.version && b.deployment?.destination==='saas' && target(b.deployment),
+    b.version===job.version && b.deployment?.destination==='saas' &&
+    b.deployment.target===job.target && target(b.deployment),
     'Publication incorrecte ou non confirmée');
   const routes=b.pages.pages.map(p=>p.path);
   for(const page of pages) assert(routes.includes(page==='index'?'':'/'+page),'Page manquante : '+page);

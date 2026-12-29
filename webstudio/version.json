@@ -1,6 +1,6 @@
 {
   "project": "Behn J. Productions",
-  "version": "32",
+  "version": "33",
   "pages": [
     "index",
     "a-propos",
@@ -11,5 +11,6 @@
     "systemes-ia",
     "bureau",
     "editeur"
-  ]
+  ],
+  "publication": "90a2237b019f3bba"
 }

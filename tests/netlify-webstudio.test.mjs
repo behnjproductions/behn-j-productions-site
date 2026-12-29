@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import synchronize, {config} from '../netlify/functions/webstudio-sync.mjs';
@@ -53,4 +54,11 @@ test('BJP · aucun détail privé dans les erreurs, aucune répétition immédia
   }
   assert.equal(calls.callCount(),7);
   assert.equal(logs.callCount(),0);
+});
+
+test('BJP · un seul calendrier et un point de déclenchement GitHub',()=>{
+  const workflow=readFileSync(new URL('../.github/workflows/webstudio.yml',import.meta.url),'utf8');
+  assert.match(workflow,/^  workflow_dispatch:/m);
+  assert.doesNotMatch(workflow,/^  schedule:/m);
+  assert.match(workflow,/^  push:/m);
 });

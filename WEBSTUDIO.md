@@ -1,30 +1,19 @@
-# Behn J. Productions · Webstudio et Netlify
+# Publication de Behn J. Productions
 
-Cette version remplace les neuf pages de présentation par l’export de Webstudio. Elle conserve les adresses sur behnjproductions.ca, les liens de paiement, la réception du formulaire par Netlify et le service de galeries de Cloudflare. Aucune modification des DNS de Wix n’est nécessaire.
+Dans Webstudio, ouvrir le projet **Behn J. Productions** et choisir **Publish** sur le domaine existant `behn-j-productions-u7e6o.wstd.io`. Les sauvegardes dans l’éditeur restent des brouillons. Conserver le domaine existant et les neuf adresses de la vitrine.
 
-## Publication
+## Fonctionnement
 
-Le bouton Publish de Webstudio met à jour la version de consultation sur wstd.io. Cette opération ne remplace pas le site de production de Netlify. La version de référence de ce dossier est indiquée dans `webstudio/version.json`.
+- [GitHub Actions](https://github.com/behnjproductions/behn-j-productions-site/actions/workflows/webstudio.yml) vérifie les publications toutes les dix minutes, même si le Mac est éteint. L’exécution peut prendre du retard. Pour vérifier tout de suite, choisir **Run workflow** sur **main**.
+- Le client Webstudio vérifie le projet, le domaine, la version et la réussite de la publication. Il télécharge exclusivement cette version avec `sync --buildId`. Le lien de lecture est conservé dans le secret Actions `WEBSTUDIO_BJP_READER`. Ne jamais verser ce lien, la configuration privée ou les données brutes de l’éditeur dans ce dépôt public.
+- Seuls les contenus des neuf pages du dossier `webstudio/`, leur feuille de style, leur version et les médias nécessaires peuvent être mis à jour. Les nouveaux médias utilisent des noms dérivés de leur contenu. Utiliser JPG, PNG, WebP, GIF ou AVIF pour les photos. Le script refuse notamment les nouveaux SVG et le code actif modifié. Les nouvelles pages et les changements de scripts, de composants dynamiques ou de paiement nécessitent une révision.
+- Deux compilations comparent les autres fichiers octet par octet. Les tests vérifient le formulaire `project-contact`, les liens de paiement, les routes des galeries, l’administration et les pages de livraison. Tout échec avant l’enregistrement laisse la vitrine précédente en place.
+- GitHub enregistre la mise à jour sur `main`. Netlify conserve la commande `npm run build` et le dossier `dist/client`. Le contrôle final vérifie la version publique des neuf pages, les entrées /galerie et /admin et les liens Stripe sans envoyer de formulaire ni procéder à un paiement. En cas d’échec à cette dernière étape, vérifier le déploiement Netlify. La vérification ne rétablit pas automatiquement une ancienne version.
+- Aucun accès à Cloudflare, à Stripe ou aux données des clients n’est nécessaire à ce flux. Le DNS et le fichier `public/_redirects` restent en place.
 
-Pour les mises à jour suivantes, exporter la version approuvée de Webstudio dans une copie de travail privée avec le modèle `ssg`. Après la compilation de cet export, dans le dépôt du site, exécuter
+## Entretien et reprise
 
-```sh
-npm run webstudio:import -- /chemin/vers/export/dist/client
-npm run build
-node --test tests/*.test.mjs
-```
-
-L’importateur utilise uniquement les neuf corps de page, les animations, la feuille de style et les polices locales. Ne pas ajouter de lien privé, de dossier .webstudio ou de données de session au dépôt. Les composants actuels sont des images, des liens et des blocs HTML. Toute introduction d’un composant dynamique de Webstudio ou d’un nouveau fichier doit être vérifiée avant publication. Les métadonnées, les URL canoniques et le plan du site sont ceux du projet existant. Mettre à jour ces données dans le projet lorsque le contenu ou les tarifs changent.
-
-Netlify doit conserver la commande `npm run build` et le dossier `dist/client`. Seuls les neuf documents publics sont remplacés. Le dossier `assets/bjp-webstudio` contient les nouvelles ressources. Le formulaire utilise le nom `project-contact` et l’envoi existant sur le même domaine. Le fichier `public/_redirects` assure le relais des galeries et de leur administration. Conserver les pages de livraison sous les deux répertoires de produits.
-
-## Avant de basculer
-
-- Vérifier la prévisualisation Netlify, les neuf pages, l’affichage mobile et les photos. Contrôler la détection de `project-contact` dans Netlify et la destination existante. Une réception réelle nécessite un essai autorisé.
-- Vérifier les galeries et l’administration avec un compte de test autorisé. La commande de vérification locale utilise des données simulées.
-- Vérifier les deux liens Stripe sans déclencher de paiement. Le déploiement de la vitrine ne doit modifier ni les paramètres de Stripe ni les livraisons.
-- Vérifier le dernier déploiement publié et le dernier commit de production avant de fusionner. Publier uniquement après validation.
-
-## Retour à la version précédente
-
-Pour une restauration immédiate, rétablir le dernier déploiement fonctionnel dans Netlify. Pour recompiler l’ancien site avec cette branche, utiliser `BJP_CLASSIC=1 npm run build`. La commande habituelle reprend la nouvelle version à la compilation suivante. Aucun changement de DNS, de base de données ou de contenu des galeries n’est requis.
+- Pour suspendre les publications, créer la variable GitHub Actions `WEBSTUDIO_PAUSE` avec la valeur `1` et attendre la fin de toute exécution en cours. Pour reprendre, retirer la variable.
+- Après [60 jours sans activité du dépôt public](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule), GitHub peut désactiver le calendrier. Dans Actions, sélectionner le flux et utiliser **Enable workflow**, puis **Run workflow**.
+- Si le lien de lecture est révoqué, le remplacer par un lien Viewer avec API du même projet. Conserver les droits d’édition et de publication désactivés.
+- Pour revenir en arrière, suspendre le flux, restaurer le dernier déploiement valide dans Netlify, puis corriger la page dans Webstudio et publier une nouvelle version avant de réactiver le flux. Une publication plus ancienne est ignorée. Après des modifications automatiques, mettre à jour la copie locale depuis GitHub avant de travailler sur le code.

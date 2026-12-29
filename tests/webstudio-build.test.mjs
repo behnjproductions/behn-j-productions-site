@@ -48,5 +48,11 @@ test('BJP · liens de paiement et offres en ligne', {skip:!active},()=>{
     const stripe=html=>[...new Set(links(html).filter(h=>h.startsWith('https://buy.stripe.com/')))].sort();
     assert(stripe(old).length>0);assert.deepEqual(stripe(pages.get('/'+p+'/')),stripe(old));
   }
-  for(const label of ['295 $','750 $','1 295 $','1 795 $','250 $'])assert(pages.get('/sites-web').includes(label));
+  // Valider les montants lus par le calculateur, sans figer les tarifs du site.
+  const offers=pages.get('/sites-web');
+  for(const [kind,count] of [['prix',4],['extra',1]]){
+    const amounts=[...offers.matchAll(/<[^>]+ data-web-(prix|extra)="true"[^>]*>([^<]+)</g)].filter(m=>m[1]===kind);
+    assert.equal(amounts.length,count);
+    for(const m of amounts) assert.match(m[2],/^\+?\s*\d[\d\s]*\s*\$$/);
+  }
 });

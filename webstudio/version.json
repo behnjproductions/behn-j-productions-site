@@ -1,6 +1,6 @@
 {
   "project": "Behn J. Productions",
-  "version": "34",
+  "version": "36",
   "pages": [
     "index",
     "a-propos",
@@ -12,5 +12,5 @@
     "bureau",
     "editeur"
   ],
-  "publication": "76db8c77d8230a58"
+  "publication": "deed2c87e7f974dc"
 }
